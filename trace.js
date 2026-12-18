@@ -3,8 +3,8 @@ const controls = trace.querySelector(".trace-controls");
 const choices = [...controls.querySelectorAll("button")];
 const note = trace.querySelector(".trace-note");
 const notes = {
-  spike: "A bump at 9 ms tripped the old detector. The revised detector waited for the signal to persist.",
-  sustained: "The signal held from 31 ms. The revised detector raised an alarm at 55 ms, 24 ms after onset.",
+  mono1: "128×64 SSD1306 / SH1106 OLED renders in a 128 B stack page buffer with zero heap allocation.",
+  rgb565: "284×240 ST7789 SPI TFT streams 4-line RGB565 strips from a 2,272 B stack buffer, returning to 0 B/frame when idle.",
 };
 
 for (const choice of choices) {

@@ -40,7 +40,7 @@ def render(name, label):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(label)} · Ravomi</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 <script src="../theme.js?v=2" defer></script>
 </head>
 <body>

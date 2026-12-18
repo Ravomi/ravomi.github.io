@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ravomi builds Mio (zero-heap, no_std Rust UI engine) and RavomIO (embedded Rust CLI workbench).">
+<meta name="description" content="Ravomi builds Mio (zero-heap, no_std Rust UI engine) and RavomIO (AI-native embedded Rust workbench) — lightweight, unified, and elegant from UI to silicon.">
 <title>Ravomi · Mio &amp; RavomIO</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="theme.js?v=2" defer></script>
-<script src="trace.js?v=2" defer></script>
+<script src="trace.js?v=3" defer></script>
 </head>
 <body>
 <header>
@@ -18,42 +18,85 @@
 <main>
   <section class="hero" aria-labelledby="intro">
     <div>
-      <p class="eyebrow">Embedded Rust · UI Engine &amp; Workbench</p>
+      <p class="eyebrow">AI-Native · Lightweight · Unified</p>
       <h1 id="intro">Mio &amp; RavomIO</h1>
-      <p class="intro"><strong>Mio</strong> is a zero-heap, <code>#![no_std]</code> Rust UI engine for MCUs and Linux framebuffers. <strong>RavomIO</strong> is the embedded Rust CLI workbench that brings desktop preview, virtual clock simulation, and one-command flashing together.</p>
+      <p class="intro">Lightweight, unified, and elegant across UI, firmware, and system tooling. <strong>Mio</strong> is a zero-heap, <code>#![no_std]</code> Rust UI engine; <strong>RavomIO</strong> is the AI-native embedded Rust workbench with <code>--json</code> diagnostics, headless pixel replay, desktop preview, and one-command flashing.</p>
       <div class="actions"><a class="button" href="docs/index.html"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#book"></use></svg>Read the docs</a><a class="button outline" href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#code"></use></svg>Explore Mio</a></div>
     </div>
-    <figure class="trace" data-event="spike">
-      <figcaption><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#chip"></use></svg>Mio · Page &amp; strip rendering</figcaption>
-      <svg viewBox="0 0 360 150" role="img" aria-labelledby="trace-title">
-        <title id="trace-title">Illustrated frame budget showing dirty-rect partial refresh and idle zero-bus frames</title>
-        <path class="grid" d="M18 30h324M18 65h324M18 100h324M18 135h324"/>
-        <path class="threshold" d="M18 72h324"/>
-        <path class="signal" d="M18 119h51l12-64 12 64h54l24-59 23-5 26 2 27-5 24 9 18 58h53"/>
-        <path class="event-mark spike" d="M81 39v96"/>
-        <path class="event-mark sustained" d="M247 39v96"/>
-        <circle class="event-mark spike" cx="81" cy="55" r="5"/>
-        <circle class="event-mark sustained" cx="247" cy="52" r="5"/>
-        <text class="event-mark spike" x="91" y="45">128 B</text>
-        <text class="event-mark sustained" x="257" y="43">2.2 KB</text>
+    <figure class="trace" data-event="mono1">
+      <div class="score-head">
+        <figcaption><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#chip"></use></svg>Score · Frame cadence</figcaption>
+        <span class="score-tempo">Andante · 60 fps</span>
+      </div>
+      <svg class="staff-svg" viewBox="0 0 360 144" role="img" aria-labelledby="trace-title">
+        <title id="trace-title">Five-line musical staff illustrating Mio page and strip frame cadence</title>
+        <!-- Five-line staff -->
+        <line class="staff-line" x1="12" y1="42" x2="348" y2="42"/>
+        <line class="staff-line" x1="12" y1="56" x2="348" y2="56"/>
+        <line class="staff-line" x1="12" y1="70" x2="348" y2="70"/>
+        <line class="staff-line" x1="12" y1="84" x2="348" y2="84"/>
+        <line class="staff-line" x1="12" y1="98" x2="348" y2="98"/>
+        <!-- Measure barlines & final double barline -->
+        <line class="barline" x1="12" y1="42" x2="12" y2="98"/>
+        <line class="barline" x1="186" y1="42" x2="186" y2="98"/>
+        <line class="barline" x1="343" y1="42" x2="343" y2="98"/>
+        <line class="barline" x1="348" y1="42" x2="348" y2="98" style="stroke-width:2.2;opacity:.55"/>
+        <!-- Minimalist Treble Clef -->
+        <path class="clef" d="M31 110c-5 0-8-4-7-8 1-4 5-6 8-4 2 2 2 5 0 6m-1 6c4-2 5-8 4-16L29 36c-1-7 2-12 6-12 4 0 6 4 5 10-1 8-12 16-14 27-2 10 5 18 14 17 7-1 12-7 11-14-1-6-6-10-12-9-6 1-9 7-7 13"/>
+        <circle class="clef-dot" cx="24" cy="109" r="2.2"/>
+
+        <!-- Phrase 1: Mono1 OLED (128 B page buffer) -->
+        <g class="phrase phrase-mono1">
+          <path class="slur" d="M84 108c24 14 58 14 82 0"/>
+          <ellipse class="notehead" cx="84" cy="98" rx="5.6" ry="4" transform="rotate(-20 84 98)"/>
+          <line class="stem" x1="89" y1="97" x2="89" y2="62"/>
+          <ellipse class="notehead" cx="122" cy="84" rx="5.6" ry="4" transform="rotate(-20 122 84)"/>
+          <line class="stem" x1="127" y1="83" x2="127" y2="52"/>
+          <ellipse class="notehead" cx="160" cy="70" rx="5.6" ry="4" transform="rotate(-20 160 70)"/>
+          <line class="stem" x1="165" y1="69" x2="165" y2="40"/>
+          <line class="beam" x1="89" y1="62" x2="165" y2="40"/>
+          <text class="score-label" x="78" y="27">Mono1 · 128 B</text>
+        </g>
+
+        <!-- Phrase 2: Rgb565 TFT (2,272 B strip buffer) -->
+        <g class="phrase phrase-rgb565">
+          <path class="slur" d="M214 31c28-14 66-14 96 0"/>
+          <ellipse class="notehead" cx="214" cy="56" rx="5.6" ry="4" transform="rotate(-20 214 56)"/>
+          <line class="stem" x1="209" y1="57" x2="209" y2="91"/>
+          <ellipse class="notehead" cx="248" cy="49" rx="5.6" ry="4" transform="rotate(-20 248 49)"/>
+          <line class="stem" x1="243" y1="50" x2="243" y2="85"/>
+          <ellipse class="notehead" cx="282" cy="42" rx="5.6" ry="4" transform="rotate(-20 282 42)"/>
+          <line class="stem" x1="277" y1="43" x2="277" y2="79"/>
+          <line class="beam" x1="209" y1="91" x2="277" y2="79"/>
+          <ellipse class="notehead-hollow" cx="316" cy="56" rx="5.6" ry="4" transform="rotate(-20 316 56)"/>
+          <line class="stem" x1="311" y1="57" x2="311" y2="91"/>
+          <text class="score-label" x="212" y="122">Rgb565 · 2.2 KB</text>
+        </g>
       </svg>
       <div class="trace-controls" role="group" aria-label="Inspect a target" hidden>
-        <button type="button" data-event-choice="spike" aria-pressed="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#spike"></use></svg>Mono1 OLED</button>
-        <button type="button" data-event-choice="sustained" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#sustained"></use></svg>Rgb565 TFT</button>
+        <button type="button" data-event-choice="mono1" aria-pressed="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#spike"></use></svg>Mono1 OLED</button>
+        <button type="button" data-event-choice="rgb565" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#sustained"></use></svg>Rgb565 TFT</button>
       </div>
       <p class="trace-note" aria-live="polite">128×64 SSD1306 / SH1106 OLED renders in a 128 B stack page buffer with zero heap allocation.</p>
     </figure>
   </section>
+
+  <hr class="staff-rule" aria-hidden="true">
+
   <section class="editorial" aria-labelledby="choose-workflow">
-    <div><h2 id="choose-workflow">Two focused projects.</h2><p>Pick the layer that matches what you are building.</p></div>
+    <div><span class="measure-label">I. Architecture</span><h2 id="choose-workflow">Unified from UI to silicon.</h2><p>One lightweight Rust stack for design, firmware, and AI-native verification.</p></div>
     <ul class="reading-list">
       <li><a href="docs/start.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#chip"></use></svg>Mio UI Engine</a><span>Zero-heap no_std widgets, Animator, Q16 fixed-point motion, PackedFont CJK, and 298 vector icons.</span></li>
       <li><a href="docs/new-project.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#terminal"></use></svg>RavomIO CLI</a><span>ESP32-C3 &amp; CATCAT project scaffolding, desktop preview, virtual clock sim, build, flash, and monitor.</span></li>
       <li><a href="docs/cli.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#inspect"></use></svg>CLI Reference</a><span>Commands for both mio-ui (Mio host tool) and mio (RavomIO workbench).</span></li>
     </ul>
   </section>
+
+  <hr class="staff-rule" aria-hidden="true">
+
   <section id="start" class="editorial">
     <div>
+      <span class="measure-label">II. Quick Start</span>
       <h2>Try Mio in seconds.</h2>
       <p>Create a self-contained UI project with <code>mio-ui</code>, check glyph coverage and static buffer budgets, run headless pixel regression, or launch the desktop preview.</p>
       <a href="https://github.com/Ravomi/Mio">View Ravomi/Mio on GitHub</a>
@@ -62,13 +105,17 @@
       <details open><summary>1. Build mio-ui &amp; scaffold</summary><div><pre><code>cargo build --locked -p mio-ui
 mio-ui new panel --template dashboard --display rgb565
 cd panel</code></pre><p>Generates a standalone project with zero dependency on adjacent repos.</p></div></details>
-      <details><summary>2. Check budgets &amp; replay</summary><div><pre><code>mio-ui check --json
-mio-ui replay dashboard</code></pre><p>Verifies built-in CJK glyph coverage, font licenses, static strip/page RAM budgets, and 6-frame headless pixel baselines.</p></div></details>
+      <details><summary>2. AI-native checks &amp; replay</summary><div><pre><code>mio-ui check --json
+mio-ui replay dashboard</code></pre><p>Structured JSON budgets, CJK glyph coverage, and deterministic 6-frame pixel regression for both humans and AI agents.</p></div></details>
       <details><summary>3. Preview on desktop</summary><div><pre><code>mio-ui preview</code></pre><p>Runs the exact same <code>no_std</code> UI code inside a native desktop window via <code>winit</code> + <code>softbuffer</code>.</p></div></details>
     </div>
   </section>
+
+  <hr class="staff-rule" aria-hidden="true">
+
   <section class="editorial" aria-labelledby="at-the-bench">
     <div>
+      <span class="measure-label">III. Workbench</span>
       <h2 id="at-the-bench">One UI, desktop to silicon.</h2>
       <p>With RavomIO, share <code>src/model.rs</code> and <code>src/view.rs</code> between your desktop preview and ESP32-C3 hardware.</p>
     </div>
@@ -78,13 +125,17 @@ mio-ui replay dashboard</code></pre><p>Verifies built-in CJK glyph coverage, fon
       <div><dt><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#terminal"></use></svg>Build, flash &amp; monitor</dt><dd>Use <code>mio b --release</code>, <code>mio f</code>, <code>mio r -p /dev/ttyACM0</code>, or <code>mio b --release --catcat</code> for ST7789 firmware.</dd><dd><a href="docs/cli.html">CLI command reference</a></dd></div>
     </dl>
   </section>
+
+  <hr class="staff-rule" aria-hidden="true">
+
   <section id="contribute" class="contribute">
+    <span class="measure-label">IV. Fine</span>
     <h2>Built in the open.</h2>
     <p>Both Mio and RavomIO are Apache-2.0 licensed. Tested across STM32C532 OLED, QEMU RISC-V32, ESP32-C3, Linux <code>/dev/fb0</code>, and desktop hosts.</p>
     <a class="button" href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#code"></use></svg>Ravomi/Mio</a>
     <a class="button outline" href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#terminal"></use></svg>Ravomi/RavomIO</a>
   </section>
 </main>
-<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a><span>Mio &amp; RavomIO · Apache-2.0</span></footer>
 </body>
 </html>
