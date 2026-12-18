@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview, Sim &amp; Deploy · Ravomi</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../theme.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main class="docs-layout">
+  <aside><nav class="docs-nav" aria-label="Documentation"><h2>Overview</h2><ul><li><a href="index.html">Documentation</a></li><li><a href="start.html">Mio UI Engine</a></li><li><a href="new-project.html">RavomIO CLI</a></li></ul><h2>Guides</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="simulation-and-deploy.html" aria-current="page">Preview, Sim &amp; Deploy</a></li></ul><h2>Reference</h2><ul><li><a href="cli.html">CLI Reference</a></li><li><a href="contribute.html">Contributing</a></li></ul></nav></aside>
+  <article class="docs-content"><h1 id="preview-sim-deploy">Preview, Sim &amp; Deploy</h1>
+<h2 id="mio-mio-ui">Mio (<code>mio-ui</code>)</h2>
+<ul>
+<li><code>mio-ui preview</code> opens a <code>winit</code> + <code>softbuffer</code> desktop window running the <code>#![no_std]</code> UI.</li>
+<li><code>mio-ui replay &lt;TEMPLATE&gt;</code> runs headless 6-frame pixel &amp; state regression against <code>tests/baseline.toml</code>.</li>
+<li>Feature flags on <code>mio-embedded</code>:</li>
+<li><em>(default)</em>: <code>#![no_std]</code> core</li>
+<li><code>embedded</code>: <code>embedded-hal</code> 1.0 drivers (<code>St7789</code>, <code>Ssd1306I2c</code>, <code>Ssd1306Spi</code>, <code>GpioKeypad</code>)</li>
+<li><code>linux-fb</code>: <code>/dev/fb0</code> dirty-rect output + <code>evdev</code> input</li>
+<li><code>os</code>: desktop <code>OsPal</code> / <code>OsFramebuffer</code></li>
+</ul>
+<h2 id="ravomio-mio">RavomIO (<code>mio</code>)</h2>
+<ul>
+<li><code>mio preview</code>: manual desktop interaction for shared <code>src/model.rs</code> + <code>src/view.rs</code> projects</li>
+<li><code>mio sim --speed 2</code>: virtual clock simulation (pause, step, reset)</li>
+<li><code>mio b --release --catcat</code>: cross-compile the CATCAT ST7789 284×240 firmware</li>
+<li><code>mio r --release -p /dev/ttyACM0</code>: build, flash via <code>espflash</code>, and open serial monitor</li>
+</ul></article>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>

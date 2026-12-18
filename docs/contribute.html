@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing · Ravomi</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../theme.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main class="docs-layout">
+  <aside><nav class="docs-nav" aria-label="Documentation"><h2>Overview</h2><ul><li><a href="index.html">Documentation</a></li><li><a href="start.html">Mio UI Engine</a></li><li><a href="new-project.html">RavomIO CLI</a></li></ul><h2>Guides</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="simulation-and-deploy.html">Preview, Sim &amp; Deploy</a></li></ul><h2>Reference</h2><ul><li><a href="cli.html">CLI Reference</a></li><li><a href="contribute.html" aria-current="page">Contributing</a></li></ul></nav></aside>
+  <article class="docs-content"><h1 id="contributing">Contributing</h1>
+<p>Both <strong><a href="https://github.com/Ravomi/Mio">Mio</a></strong> and <strong><a href="https://github.com/Ravomi/RavomIO">RavomIO</a></strong> are open source under the Apache-2.0 License.</p>
+<ul>
+<li>Report bugs, board test results, or feature ideas via GitHub Issues on the respective repository.</li>
+<li>For <strong>Mio</strong>, run <code>cargo test --locked -p cpui-icons --all-features</code> and <code>cargo clippy --locked -p mio-embedded -p cpui-fontconv -p mio-ui --all-targets --all-features -- -D warnings</code> before opening a PR.</li>
+<li>For <strong>RavomIO</strong>, run <code>cargo test --workspace --locked</code> and <code>cargo clippy --workspace --all-targets --locked -- -D warnings</code>.</li>
+</ul></article>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>

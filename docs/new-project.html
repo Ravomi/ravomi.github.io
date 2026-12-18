@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RavomIO CLI · Ravomi</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../theme.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main class="docs-layout">
+  <aside><nav class="docs-nav" aria-label="Documentation"><h2>Overview</h2><ul><li><a href="index.html">Documentation</a></li><li><a href="start.html">Mio UI Engine</a></li><li><a href="new-project.html" aria-current="page">RavomIO CLI</a></li></ul><h2>Guides</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="simulation-and-deploy.html">Preview, Sim &amp; Deploy</a></li></ul><h2>Reference</h2><ul><li><a href="cli.html">CLI Reference</a></li><li><a href="contribute.html">Contributing</a></li></ul></nav></aside>
+  <article class="docs-content"><h1 id="ravomio-cli">RavomIO CLI</h1>
+<p><strong><a href="https://github.com/Ravomi/RavomIO">RavomIO</a></strong> is an embedded Rust CLI prototype (<code>mio</code>) targeting ESP32-C3 and shared desktop/device UI development.</p>
+<h2 id="create-a-serial-firmware-project">Create a Serial Firmware Project</h2>
+<pre><code class="language-sh">cargo build --locked
+MIO=&quot;$PWD/target/debug/mio&quot;
+
+cd &quot;$(mktemp -d)&quot;
+&quot;$MIO&quot; new hello --board esp32-c3-devkitm-1
+cd hello
+&quot;$MIO&quot; b --release
+&quot;$MIO&quot; r --release -p /dev/ttyACM0
+</code></pre>
+<p><code>mio.toml</code> declares <code>board</code> and <code>monitor_baud</code>. Standard Cargo dependencies and <code>Cargo.toml</code> manage the firmware build.</p>
+<h2 id="create-a-shared-ui-project">Create a Shared UI Project</h2>
+<pre><code class="language-sh">cd &quot;$(mktemp -d)&quot;
+&quot;$MIO&quot; new dashboard --ui
+cd dashboard
+&quot;$MIO&quot; preview
+&quot;$MIO&quot; sim --speed 2
+&quot;$MIO&quot; b --release --catcat
+</code></pre>
+<p><code>src/model.rs</code> holds application state and <code>src/view.rs</code> defines the 284×240 RGB565 interface shared between the desktop window and the CATCAT ESP32-C3 + ST7789 firmware.</p></article>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>

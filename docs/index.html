@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Ravomi</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../theme.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main class="docs-layout">
+  <aside><nav class="docs-nav" aria-label="Documentation"><h2>Overview</h2><ul><li><a href="index.html" aria-current="page">Documentation</a></li><li><a href="start.html">Mio UI Engine</a></li><li><a href="new-project.html">RavomIO CLI</a></li></ul><h2>Guides</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="simulation-and-deploy.html">Preview, Sim &amp; Deploy</a></li></ul><h2>Reference</h2><ul><li><a href="cli.html">CLI Reference</a></li><li><a href="contribute.html">Contributing</a></li></ul></nav></aside>
+  <article class="docs-content"><h1 id="ravomi-documentation">Ravomi Documentation</h1>
+<p>Ravomi builds two open-source embedded Rust projects under Apache-2.0:</p>
+<ul>
+<li><strong><a href="https://github.com/Ravomi/Mio">Mio</a></strong> — Zero-heap, <code>#![no_std]</code> Rust UI engine (<code>mio-embedded</code>) and standalone host CLI (<code>mio-ui</code>).</li>
+<li><strong><a href="https://github.com/Ravomi/RavomIO">RavomIO</a></strong> — Embedded Rust CLI workbench (<code>mio</code>) for ESP32-C3 and shared desktop/device UI workflows.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+<li><a href="start.html">Mio UI Engine</a> — <code>mio-embedded</code> architecture, <code>Mono1</code> / <code>Rgb565</code> buffers, <code>Animator</code>, <code>PackedFont</code>, and <code>mio-ui</code> quick start</li>
+<li><a href="new-project.html">RavomIO CLI</a> — Creating ESP32-C3 &amp; CATCAT projects with <code>mio new</code></li>
+<li><a href="installation.html">Installation</a> — Rust targets, <code>espflash</code>, and toolchain checks</li>
+<li><a href="simulation-and-deploy.html">Preview, Sim &amp; Deploy</a> — Sharing <code>src/model.rs</code> and <code>src/view.rs</code> between desktop and hardware</li>
+<li><a href="cli.html">CLI Reference</a> — Full command list for <code>mio-ui</code> and <code>mio</code></li>
+<li><a href="contribute.html">Contributing</a> — How to report board results and contribute</li>
+</ul></article>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>

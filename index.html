@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ravomi builds Mio (zero-heap, no_std Rust UI engine) and RavomIO (embedded Rust CLI workbench).">
+<title>Ravomi · Mio &amp; RavomIO</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="theme.js?v=2" defer></script>
+<script src="trace.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="./" class="brand"><img src="icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="docs/"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#book"></use></svg>Docs</a><a href="#start"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#terminal"></use></svg>Quick start</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <p class="eyebrow">Embedded Rust · UI Engine &amp; Workbench</p>
+      <h1 id="intro">Mio &amp; RavomIO</h1>
+      <p class="intro"><strong>Mio</strong> is a zero-heap, <code>#![no_std]</code> Rust UI engine for MCUs and Linux framebuffers. <strong>RavomIO</strong> is the embedded Rust CLI workbench that brings desktop preview, virtual clock simulation, and one-command flashing together.</p>
+      <div class="actions"><a class="button" href="docs/index.html"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#book"></use></svg>Read the docs</a><a class="button outline" href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#code"></use></svg>Explore Mio</a></div>
+    </div>
+    <figure class="trace" data-event="spike">
+      <figcaption><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#chip"></use></svg>Mio · Page &amp; strip rendering</figcaption>
+      <svg viewBox="0 0 360 150" role="img" aria-labelledby="trace-title">
+        <title id="trace-title">Illustrated frame budget showing dirty-rect partial refresh and idle zero-bus frames</title>
+        <path class="grid" d="M18 30h324M18 65h324M18 100h324M18 135h324"/>
+        <path class="threshold" d="M18 72h324"/>
+        <path class="signal" d="M18 119h51l12-64 12 64h54l24-59 23-5 26 2 27-5 24 9 18 58h53"/>
+        <path class="event-mark spike" d="M81 39v96"/>
+        <path class="event-mark sustained" d="M247 39v96"/>
+        <circle class="event-mark spike" cx="81" cy="55" r="5"/>
+        <circle class="event-mark sustained" cx="247" cy="52" r="5"/>
+        <text class="event-mark spike" x="91" y="45">128 B</text>
+        <text class="event-mark sustained" x="257" y="43">2.2 KB</text>
+      </svg>
+      <div class="trace-controls" role="group" aria-label="Inspect a target" hidden>
+        <button type="button" data-event-choice="spike" aria-pressed="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#spike"></use></svg>Mono1 OLED</button>
+        <button type="button" data-event-choice="sustained" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#sustained"></use></svg>Rgb565 TFT</button>
+      </div>
+      <p class="trace-note" aria-live="polite">128×64 SSD1306 / SH1106 OLED renders in a 128 B stack page buffer with zero heap allocation.</p>
+    </figure>
+  </section>
+  <section class="editorial" aria-labelledby="choose-workflow">
+    <div><h2 id="choose-workflow">Two focused projects.</h2><p>Pick the layer that matches what you are building.</p></div>
+    <ul class="reading-list">
+      <li><a href="docs/start.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#chip"></use></svg>Mio UI Engine</a><span>Zero-heap no_std widgets, Animator, Q16 fixed-point motion, PackedFont CJK, and 298 vector icons.</span></li>
+      <li><a href="docs/new-project.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#terminal"></use></svg>RavomIO CLI</a><span>ESP32-C3 &amp; CATCAT project scaffolding, desktop preview, virtual clock sim, build, flash, and monitor.</span></li>
+      <li><a href="docs/cli.html"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#inspect"></use></svg>CLI Reference</a><span>Commands for both mio-ui (Mio host tool) and mio (RavomIO workbench).</span></li>
+    </ul>
+  </section>
+  <section id="start" class="editorial">
+    <div>
+      <h2>Try Mio in seconds.</h2>
+      <p>Create a self-contained UI project with <code>mio-ui</code>, check glyph coverage and static buffer budgets, run headless pixel regression, or launch the desktop preview.</p>
+      <a href="https://github.com/Ravomi/Mio">View Ravomi/Mio on GitHub</a>
+    </div>
+    <div class="steps">
+      <details open><summary>1. Build mio-ui &amp; scaffold</summary><div><pre><code>cargo build --locked -p mio-ui
+mio-ui new panel --template dashboard --display rgb565
+cd panel</code></pre><p>Generates a standalone project with zero dependency on adjacent repos.</p></div></details>
+      <details><summary>2. Check budgets &amp; replay</summary><div><pre><code>mio-ui check --json
+mio-ui replay dashboard</code></pre><p>Verifies built-in CJK glyph coverage, font licenses, static strip/page RAM budgets, and 6-frame headless pixel baselines.</p></div></details>
+      <details><summary>3. Preview on desktop</summary><div><pre><code>mio-ui preview</code></pre><p>Runs the exact same <code>no_std</code> UI code inside a native desktop window via <code>winit</code> + <code>softbuffer</code>.</p></div></details>
+    </div>
+  </section>
+  <section class="editorial" aria-labelledby="at-the-bench">
+    <div>
+      <h2 id="at-the-bench">One UI, desktop to silicon.</h2>
+      <p>With RavomIO, share <code>src/model.rs</code> and <code>src/view.rs</code> between your desktop preview and ESP32-C3 hardware.</p>
+    </div>
+    <dl class="bench-tasks">
+      <div><dt><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#chip"></use></svg>Check your toolchain</dt><dd>Run <code>mio doctor</code> (or <code>mio doctor --json</code>) to verify Rust targets and <code>espflash</code> before touching hardware.</dd><dd><a href="docs/installation.html">Installation guide</a></dd></div>
+      <div><dt><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#inspect"></use></svg>Preview &amp; simulate</dt><dd>Create a shared UI project with <code>mio new dashboard --ui</code>, then run <code>mio preview</code> or <code>mio sim --speed 2</code>.</dd><dd><a href="docs/simulation-and-deploy.html">Simulation &amp; deploy</a></dd></div>
+      <div><dt><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#terminal"></use></svg>Build, flash &amp; monitor</dt><dd>Use <code>mio b --release</code>, <code>mio f</code>, <code>mio r -p /dev/ttyACM0</code>, or <code>mio b --release --catcat</code> for ST7789 firmware.</dd><dd><a href="docs/cli.html">CLI command reference</a></dd></div>
+    </dl>
+  </section>
+  <section id="contribute" class="contribute">
+    <h2>Built in the open.</h2>
+    <p>Both Mio and RavomIO are Apache-2.0 licensed. Tested across STM32C532 OLED, QEMU RISC-V32, ESP32-C3, Linux <code>/dev/fb0</code>, and desktop hosts.</p>
+    <a class="button" href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=1#code"></use></svg>Ravomi/Mio</a>
+    <a class="button outline" href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#terminal"></use></svg>Ravomi/RavomIO</a>
+  </section>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>

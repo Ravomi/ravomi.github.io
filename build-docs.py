@@ -1,0 +1,66 @@
+"""Render the GitHub Pages documentation with Python-Markdown."""
+from html import escape
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parent
+SECTIONS = {
+    "Overview": {
+        "index": "Documentation",
+        "start": "Mio UI Engine",
+        "new-project": "RavomIO CLI",
+    },
+    "Guides": {
+        "installation": "Installation",
+        "simulation-and-deploy": "Preview, Sim & Deploy",
+    },
+    "Reference": {
+        "cli": "CLI Reference",
+        "contribute": "Contributing",
+    },
+}
+
+
+def render(name, label):
+    text = (ROOT / "content" / f"{name}.md").read_text()
+    engine = markdown.Markdown(extensions=["fenced_code", "tables", "toc"])
+    body = engine.convert(text)
+    nav = []
+    for heading, links in SECTIONS.items():
+        items = []
+        for slug, title in links.items():
+            current = ' aria-current="page"' if slug == name else ""
+            items.append(f'<li><a href="{slug}.html"{current}>{escape(title)}</a></li>')
+        nav.append(f"<h2>{escape(heading)}</h2><ul>{''.join(items)}</ul>")
+    output = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(label)} · Ravomi</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../theme.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+</header>
+<main class="docs-layout">
+  <aside><nav class="docs-nav" aria-label="Documentation">{''.join(nav)}</nav></aside>
+  <article class="docs-content">{body}</article>
+</main>
+<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+</body>
+</html>
+"""
+    (ROOT / "docs" / f"{name}.html").write_text(output)
+
+
+if __name__ == "__main__":
+    (ROOT / "docs").mkdir(exist_ok=True)
+    for section in SECTIONS.values():
+        for slug, title in section.items():
+            render(slug, title)
