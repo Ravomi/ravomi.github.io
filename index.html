@@ -6,9 +6,9 @@
 <meta name="description" content="Ravomi builds Mio (zero-heap, #![no_std] Rust UI engine) and RavomIO (AI-native embedded Rust workbench) — an elegant embedded development cadence from desktop preview to silicon.">
 <title>Ravomi · Mio &amp; RavomIO</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="theme.js?v=3" defer></script>
-<script src="trace.js?v=5" defer></script>
+<script src="trace.js?v=7" defer></script>
 </head>
 <body>
 <header>
@@ -26,11 +26,11 @@
 
 <nav class="page-toc" aria-label="Score sections">
   <ul>
-    <li><a href="#budgets">♩ I. Frame budgets</a></li>
-    <li><a href="#architecture">♪ II. Architecture</a></li>
-    <li><a href="#start">♫ III. CLI workflow</a></li>
-    <li><a href="#targets">♬ IV. Targets</a></li>
-    <li><a href="#open-source">𝄂 V. Open source</a></li>
+    <li><a href="#budgets">♩ Frame budgets</a></li>
+    <li><a href="#architecture">♪ Architecture</a></li>
+    <li><a href="#start">♫ CLI workflow</a></li>
+    <li><a href="#targets">♬ Targets</a></li>
+    <li><a href="#open-source">𝄂 Open source</a></li>
   </ul>
 </nav>
 
@@ -40,9 +40,9 @@
     <h1 id="intro">Mio &amp; RavomIO</h1>
 
     <figure class="score-stage" data-event="all">
-      <svg class="staff-svg" viewBox="0 0 760 176" role="img" aria-labelledby="score-title score-desc">
+      <svg class="staff-svg" viewBox="0 0 1140 162" role="img" aria-labelledby="score-title score-desc">
         <title id="score-title">Five-line musical score of Mio and RavomIO frame cadences</title>
-        <desc id="score-desc">Three measures on a minimalist monochrome five-line staff: Measure 1 shows Mono1 128-byte OLED page rendering, Measure 2 shows Rgb565 2,272-byte 4-line strip streaming, and Measure 3 shows 0-byte idle bus convergence.</desc>
+        <desc id="score-desc">Panoramic monochrome five-line staff: Mono1 128-byte OLED page rendering, Rgb565 2,272-byte 4-line strip streaming, and 0-byte idle bus convergence.</desc>
         <defs>
           <pattern id="ink-hatch-single" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="currentColor" fill-opacity="0.035"/>
@@ -55,101 +55,98 @@
           </pattern>
         </defs>
 
-        <!-- Five-line staff (E4=124, G4=108, B4=92, D5=76, F5=60) -->
-        <line class="staff-line" x1="8" y1="60" x2="752" y2="60"/>
-        <line class="staff-line" x1="8" y1="76" x2="752" y2="76"/>
-        <line class="staff-line" x1="8" y1="92" x2="752" y2="92"/>
-        <line class="staff-line" x1="8" y1="108" x2="752" y2="108"/>
-        <line class="staff-line" x1="8" y1="124" x2="752" y2="124"/>
+        <!-- Panoramic Five-Line Staff (y = 54, 70, 86, 102, 118) -->
+        <line class="staff-line" x1="8" y1="54" x2="1132" y2="54"/>
+        <line class="staff-line" x1="8" y1="70" x2="1132" y2="70"/>
+        <line class="staff-line" x1="8" y1="86" x2="1132" y2="86"/>
+        <line class="staff-line" x1="8" y1="102" x2="1132" y2="102"/>
+        <line class="staff-line" x1="8" y1="118" x2="1132" y2="118"/>
 
         <!-- Measure barlines & final repeat engraving barline -->
-        <line class="barline" x1="28" y1="60" x2="28" y2="124"/>
-        <line class="barline" x1="112" y1="60" x2="112" y2="124"/>
-        <line class="barline" x1="328" y1="60" x2="328" y2="124"/>
-        <line class="barline" x1="554" y1="60" x2="554" y2="124"/>
-        <circle class="repeat-dot" cx="718" cy="84" r="2.1"/>
-        <circle class="repeat-dot" cx="718" cy="100" r="2.1"/>
-        <line class="barline" x1="725" y1="60" x2="725" y2="124"/>
-        <line class="barline-heavy" x1="731" y1="59.5" x2="731" y2="124.5"/>
+        <line class="barline" x1="34" y1="54" x2="34" y2="118"/>
+        <line class="barline" x1="132" y1="54" x2="132" y2="118"/>
+        <line class="barline" x1="468" y1="54" x2="468" y2="118"/>
+        <line class="barline" x1="836" y1="54" x2="836" y2="118"/>
+        <circle class="repeat-dot" cx="1090" cy="78" r="2.2"/>
+        <circle class="repeat-dot" cx="1090" cy="94" r="2.2"/>
+        <line class="barline" x1="1098" y1="54" x2="1098" y2="118"/>
+        <line class="barline-heavy" x1="1105" y1="53.5" x2="1105" y2="118.5"/>
 
         <!-- Precision geometric G-Clef & 4/4 signature -->
-        <path class="clef-stroke" d="M 54 113 C 49 112 48 106 52 103 C 57 99 64 103 64 110 C 64 119 55 124 46 121 C 38 118 37 107 43 97 C 50 86 62 71 60 52 C 59 41 53 38 51 47 C 49 56 54 88 55 134 C 55 141 49 144 45 140"/>
-        <circle class="clef-node" cx="44.5" cy="139.5" r="2.3"/>
-        <text class="time-sig" x="88" y="88" text-anchor="middle">4</text>
-        <text class="time-sig" x="88" y="116" text-anchor="middle">4</text>
+        <path class="clef-stroke" d="M 64 107 C 59 106 58 100 62 97 C 67 93 74 97 74 104 C 74 113 65 118 56 115 C 48 112 47 101 53 91 C 60 80 72 65 70 46 C 69 35 63 32 61 41 C 59 50 64 82 65 128 C 65 135 59 138 55 134"/>
+        <circle class="clef-node" cx="54.5" cy="133.5" r="2.3"/>
+        <text class="time-sig" x="102" y="82" text-anchor="middle">4</text>
+        <text class="time-sig" x="102" y="110" text-anchor="middle">4</text>
 
-        <!-- Measure I: Mono1 · 128 B (128x64 OLED 8-row stack page) -->
+        <!-- Phrase 1: ♩ Mono1 · 128 B (128x64 OLED 8-row stack page) -->
         <g class="phrase phrase-mono1" data-phrase="mono1">
-          <text class="measure-num" x="122" y="32">I.</text>
-          <text class="measure-tag" x="138" y="32">Mono1 · 128 B</text>
-          <rect class="hatch-zone" x="126" y="108" width="184" height="16" fill="url(#ink-hatch-cross)"/>
-          <path class="slur" d="M 144 136 Q 214 154 282 132"/>
-          <ellipse class="notehead" cx="144" cy="124" rx="5.8" ry="4.1" transform="rotate(-20 144 124)"/>
-          <line class="stem" x1="149.2" y1="123" x2="149.2" y2="82"/>
-          <ellipse class="notehead" cx="190" cy="108" rx="5.8" ry="4.1" transform="rotate(-20 190 108)"/>
-          <line class="stem" x1="195.2" y1="107" x2="195.2" y2="72"/>
-          <ellipse class="notehead" cx="236" cy="92" rx="5.8" ry="4.1" transform="rotate(-20 236 92)"/>
-          <line class="stem" x1="241.2" y1="91" x2="241.2" y2="62"/>
-          <ellipse class="notehead" cx="282" cy="76" rx="5.8" ry="4.1" transform="rotate(-20 282 76)"/>
-          <line class="stem" x1="287.2" y1="75" x2="287.2" y2="52"/>
-          <line class="beam" x1="148.6" y1="82" x2="287.8" y2="52"/>
-          <text class="measure-sub" x="126" y="156">1-bit page · 0 B heap</text>
+          <text x="154" y="28"><tspan class="measure-num">♩ </tspan><tspan class="measure-tag">Mono1 · 128 B</tspan></text>
+          <rect class="hatch-zone" x="154" y="102" width="290" height="16" fill="url(#ink-hatch-cross)"/>
+          <path class="slur" d="M 186 130 Q 300 148 414 126"/>
+          <ellipse class="notehead" cx="186" cy="118" rx="6" ry="4.2" transform="rotate(-20 186 118)"/>
+          <line class="stem" x1="191.4" y1="117" x2="191.4" y2="76"/>
+          <ellipse class="notehead" cx="262" cy="102" rx="6" ry="4.2" transform="rotate(-20 262 102)"/>
+          <line class="stem" x1="267.4" y1="101" x2="267.4" y2="66"/>
+          <ellipse class="notehead" cx="338" cy="86" rx="6" ry="4.2" transform="rotate(-20 338 86)"/>
+          <line class="stem" x1="343.4" y1="85" x2="343.4" y2="56"/>
+          <ellipse class="notehead" cx="414" cy="70" rx="6" ry="4.2" transform="rotate(-20 414 70)"/>
+          <line class="stem" x1="419.4" y1="69" x2="419.4" y2="46"/>
+          <line class="beam" x1="190.8" y1="76" x2="420" y2="46"/>
+          <text class="measure-sub" x="154" y="148">1-bit stack page · 8× less RAM · 0 B heap</text>
         </g>
 
-        <!-- Measure II: Rgb565 · 2,272 B (284x240 4-line DMA strip buffer) -->
+        <!-- Phrase 2: ♫ Rgb565 · 2,272 B (284x240 4-line DMA strip buffer) -->
         <g class="phrase phrase-rgb565" data-phrase="rgb565">
-          <text class="measure-num" x="338" y="32">II.</text>
-          <text class="measure-tag" x="360" y="32">Rgb565 · 2,272 B</text>
-          <rect class="hatch-zone" x="342" y="60" width="194" height="16" fill="url(#ink-hatch-single)"/>
-          <rect class="hatch-zone" x="342" y="92" width="194" height="16" fill="url(#ink-hatch-cross)"/>
-          <path class="slur" d="M 360 69 Q 436 44 512 55"/>
-          <ellipse class="notehead" cx="360" cy="84" rx="5.8" ry="4.1" transform="rotate(-20 360 84)"/>
-          <line class="stem" x1="354.8" y1="85" x2="354.8" y2="122"/>
-          <ellipse class="notehead" cx="396" cy="92" rx="5.8" ry="4.1" transform="rotate(-20 396 92)"/>
-          <line class="stem" x1="390.8" y1="93" x2="390.8" y2="126"/>
-          <ellipse class="notehead" cx="432" cy="100" rx="5.8" ry="4.1" transform="rotate(-20 432 100)"/>
-          <line class="stem" x1="426.8" y1="101" x2="426.8" y2="130"/>
-          <ellipse class="notehead" cx="468" cy="108" rx="5.8" ry="4.1" transform="rotate(-20 468 108)"/>
-          <line class="stem" x1="462.8" y1="109" x2="462.8" y2="134"/>
-          <line class="beam" x1="354.2" y1="122" x2="463.4" y2="134"/>
-          <line class="beam-thin" x1="354.2" y1="115.5" x2="463.4" y2="127.5"/>
-          <ellipse class="notehead-hollow" cx="512" cy="68" rx="5.9" ry="4.1" transform="rotate(-20 512 68)"/>
-          <line class="stem" x1="506.8" y1="69" x2="506.8" y2="112"/>
-          <text class="measure-sub" x="342" y="156">4-line strip · 60× less RAM</text>
+          <text x="492" y="28"><tspan class="measure-num">♫ </tspan><tspan class="measure-tag">Rgb565 · 2,272 B</tspan></text>
+          <rect class="hatch-zone" x="492" y="54" width="320" height="16" fill="url(#ink-hatch-single)"/>
+          <rect class="hatch-zone" x="492" y="86" width="320" height="16" fill="url(#ink-hatch-cross)"/>
+          <path class="slur" d="M 524 63 Q 650 38 776 49"/>
+          <ellipse class="notehead" cx="524" cy="78" rx="6" ry="4.2" transform="rotate(-20 524 78)"/>
+          <line class="stem" x1="518.6" y1="79" x2="518.6" y2="116"/>
+          <ellipse class="notehead" cx="584" cy="86" rx="6" ry="4.2" transform="rotate(-20 584 86)"/>
+          <line class="stem" x1="578.6" y1="87" x2="578.6" y2="120"/>
+          <ellipse class="notehead" cx="644" cy="94" rx="6" ry="4.2" transform="rotate(-20 644 94)"/>
+          <line class="stem" x1="638.6" y1="95" x2="638.6" y2="124"/>
+          <ellipse class="notehead" cx="704" cy="102" rx="6" ry="4.2" transform="rotate(-20 704 102)"/>
+          <line class="stem" x1="698.6" y1="103" x2="698.6" y2="128"/>
+          <line class="beam" x1="518" y1="116" x2="699.2" y2="128"/>
+          <line class="beam-thin" x1="518" y1="109.5" x2="699.2" y2="121.5"/>
+          <ellipse class="notehead-hollow" cx="776" cy="62" rx="6.1" ry="4.2" transform="rotate(-20 776 62)"/>
+          <line class="stem" x1="770.6" y1="63" x2="770.6" y2="106"/>
+          <text class="measure-sub" x="492" y="148">4-line ping-pong strip · 60× less RAM</text>
         </g>
 
-        <!-- Measure III: Idle · 0 B/frame (Animator dirty-rect convergence) -->
+        <!-- Phrase 3: 𝄂 Idle · 0 B/frame (Animator dirty-rect convergence) -->
         <g class="phrase phrase-idle" data-phrase="idle">
-          <text class="measure-num" x="564" y="32">III.</text>
-          <text class="measure-tag" x="592" y="32">Idle · 0 B/frame</text>
-          <ellipse class="notehead" cx="588" cy="108" rx="5.8" ry="4.1" transform="rotate(-20 588 108)"/>
-          <line class="stem" x1="593.2" y1="107" x2="593.2" y2="68"/>
-          <circle class="notehead" cx="588" cy="117" r="1.8"/>
-          <line class="rest-silence" x1="612" y1="92" x2="704" y2="92"/>
-          <rect class="rest-block" x="646" y="76" width="16" height="6.5"/>
-          <path class="fermata-arc" d="M 642 54 A 12 9 0 0 1 666 54"/>
-          <circle class="notehead" cx="654" cy="52.5" r="1.9"/>
-          <text class="measure-sub" x="566" y="156">dirty-rect rest · silent bus</text>
+          <text x="860" y="28"><tspan class="measure-num">𝄂 </tspan><tspan class="measure-tag">Idle · 0 B/frame</tspan></text>
+          <ellipse class="notehead" cx="890" cy="102" rx="6" ry="4.2" transform="rotate(-20 890 102)"/>
+          <line class="stem" x1="895.4" y1="101" x2="895.4" y2="62"/>
+          <circle class="notehead" cx="890" cy="111" r="1.9"/>
+          <line class="rest-silence" x1="922" y1="86" x2="1074" y2="86"/>
+          <rect class="rest-block" x="988" y="70" width="18" height="6.5"/>
+          <path class="fermata-arc" d="M 984 48 A 13 9.5 0 0 1 1010 48"/>
+          <circle class="notehead" cx="997" cy="46.5" r="1.9"/>
+          <text class="measure-sub" x="860" y="148">dirty-rect rest · silent bus</text>
         </g>
 
-        <!-- Subtle sweeping measure playhead -->
+        <!-- Sweeping measure playhead -->
         <g class="playhead" aria-hidden="true">
-          <line class="playhead-line" x1="214" y1="48" x2="214" y2="136"/>
-          <circle class="playhead-dot" cx="214" cy="100" r="3.3"/>
+          <line class="playhead-line" x1="300" y1="42" x2="300" y2="130"/>
+          <circle class="playhead-dot" cx="300" cy="94" r="3.4"/>
         </g>
       </svg>
 
       <div class="score-controls" role="group" aria-label="Inspect score measure" hidden>
         <button type="button" data-event-choice="all" aria-pressed="true">Full score</button>
-        <button type="button" data-event-choice="mono1" aria-pressed="false">I. Mono1 · 128 B</button>
-        <button type="button" data-event-choice="rgb565" aria-pressed="false">II. Rgb565 · 2,272 B</button>
-        <button type="button" data-event-choice="idle" aria-pressed="false">III. Idle · 0 B</button>
+        <button type="button" data-event-choice="mono1" aria-pressed="false">♩ Mono1 · 128 B</button>
+        <button type="button" data-event-choice="rgb565" aria-pressed="false">♫ Rgb565 · 2,272 B</button>
+        <button type="button" data-event-choice="idle" aria-pressed="false">𝄂 Idle · 0 B</button>
       </div>
-      <figcaption class="trace-note" aria-live="polite">Three-measure frame cadence: 128 B OLED pages → 2,272 B RGB565 strips → 0 B/frame bus silence at rest.</figcaption>
+      <figcaption class="trace-note" aria-live="polite">128 B OLED stack pages → 2,272 B RGB565 4-line strips → 0 B/frame bus silence once animations settle.</figcaption>
     </figure>
 
     <p class="hero-tagline">Embedded Rust development, composed like a clean score.</p>
-    <p class="hero-subtagline"><strong>Mio</strong> renders animated <code>#![no_std]</code> interfaces in 128 B of stack RAM. <strong>RavomIO</strong> conducts desktop preview, virtual-clock simulation, <code>--json</code> verification, and flashing from one CLI.</p>
+    <p class="hero-subtagline"><strong>Mio</strong> renders animated <code>#![no_std]</code> interfaces in 128 B of stack RAM. <strong>RavomIO</strong> conducts desktop preview, virtual-clock simulation, <code>--json</code> verification, and flashing in one CLI.</p>
 
     <div class="install-command">
       <pre><code>mio new dashboard --ui &amp;&amp; cd dashboard &amp;&amp; mio preview</code></pre>
@@ -171,222 +168,221 @@
   <hr class="section-rule" aria-hidden="true">
 
   <section id="budgets" aria-labelledby="budgets-title">
-    <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure I · Frame &amp; Memory Budgets</span></div>
-      <h2 class="section-title" id="budgets-title">Tiny stack buffers, silent idle bus.</h2>
-      <p class="section-lede">Mio rasterizes immediate-mode widgets page-by-page or strip-by-strip on the CPU stack with zero heap allocation, then shuts down bus transfers once animations converge.</p>
+    <div class="budgets-split">
+      <div class="section-head">
+        <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>♩ Frame &amp; Memory Budgets</span></div>
+        <h2 class="section-title" id="budgets-title">Tiny stack buffers, silent idle bus.</h2>
+        <p class="section-lede">Mio rasterizes immediate-mode widgets page-by-page or strip-by-strip on the CPU stack with zero heap allocation, then shuts down bus transfers once animations converge.</p>
+        <p class="budget-caption">Measured on STM32C532CCT6 (Cortex-M33 @ 144 MHz, SH1106 I2C OLED: 4 B <code>.data+.bss</code>, 0 B heap, 25–63 FPS full redraw) and QEMU <code>riscv32imc-unknown-none-elf</code> (0 B <code>.data</code>, 0 B <code>.bss</code>, 0 B heap).</p>
+      </div>
+
+      <div class="budget-race">
+        <div class="budget-group">
+          <div class="budget-head">
+            <span class="budget-mode">284×240 RGB565 Display RAM</span>
+            <span class="budget-ratio">60× less RAM</span>
+          </div>
+          <div class="budget-row winner">
+            <span class="budget-label">Mio StripBuffer (4-line)</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 1.67%"></span></span>
+            <span class="budget-value">2,272 B</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Full RGB565 framebuffer</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
+            <span class="budget-value">136,320 B</span>
+          </div>
+        </div>
+
+        <div class="budget-group">
+          <div class="budget-head">
+            <span class="budget-mode">128×64 Mono1 OLED RAM</span>
+            <span class="budget-ratio">8× less RAM · 0 B heap</span>
+          </div>
+          <div class="budget-row winner">
+            <span class="budget-label">Mio MonoPageBuffer</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 12.5%"></span></span>
+            <span class="budget-value">128 B</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Full 1-bit framebuffer</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
+            <span class="budget-value">1,024 B</span>
+          </div>
+        </div>
+
+        <div class="budget-group">
+          <div class="budget-head">
+            <span class="budget-mode">Bus Traffic per Frame (ST7789 dirty-rect)</span>
+            <span class="budget-ratio">0 B at rest</span>
+          </div>
+          <div class="budget-row winner">
+            <span class="budget-label">Idle after transition</span>
+            <span class="budget-track"><span class="budget-bar zero-rest"></span></span>
+            <span class="budget-value">0 B</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">±1 px progress bar delta</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 1.2%"></span></span>
+            <span class="budget-value">64 B</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Full 60-strip redraw</span>
+            <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
+            <span class="budget-value">136,320 B</span>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="budget-race">
-      <div class="budget-group">
-        <div class="budget-head">
-          <span class="budget-mode">284×240 RGB565 Display RAM</span>
-          <span class="budget-ratio">60× less RAM</span>
-        </div>
-        <div class="budget-row winner">
-          <span class="budget-label">Mio StripBuffer (4-line)</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 1.67%"></span></span>
-          <span class="budget-value">2,272 B</span>
-        </div>
-        <div class="budget-row">
-          <span class="budget-label">Full RGB565 framebuffer</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
-          <span class="budget-value">136,320 B</span>
-        </div>
-      </div>
-
-      <div class="budget-group">
-        <div class="budget-head">
-          <span class="budget-mode">128×64 Mono1 OLED RAM</span>
-          <span class="budget-ratio">8× less RAM · 0 B heap</span>
-        </div>
-        <div class="budget-row winner">
-          <span class="budget-label">Mio MonoPageBuffer</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 12.5%"></span></span>
-          <span class="budget-value">128 B</span>
-        </div>
-        <div class="budget-row">
-          <span class="budget-label">Full 1-bit framebuffer</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
-          <span class="budget-value">1,024 B</span>
-        </div>
-      </div>
-
-      <div class="budget-group">
-        <div class="budget-head">
-          <span class="budget-mode">Bus Traffic per Frame (ST7789 dirty-rect tracking)</span>
-          <span class="budget-ratio">0 B at rest</span>
-        </div>
-        <div class="budget-row winner">
-          <span class="budget-label">Idle after transition</span>
-          <span class="budget-track"><span class="budget-bar zero-rest"></span></span>
-          <span class="budget-value">0 B</span>
-        </div>
-        <div class="budget-row">
-          <span class="budget-label">±1 px progress bar delta</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 1.2%"></span></span>
-          <span class="budget-value">64 B</span>
-        </div>
-        <div class="budget-row">
-          <span class="budget-label">Full 60-strip redraw</span>
-          <span class="budget-track"><span class="budget-bar" style="--bar-width: 100%"></span></span>
-          <span class="budget-value">136,320 B</span>
-        </div>
-      </div>
-    </div>
-
-    <p class="budget-caption">Measured on STM32C532CCT6 (Cortex-M33 @ 144 MHz, SH1106 I2C OLED: 4 B <code>.data+.bss</code>, 0 B heap, 25–63 FPS full redraw) and QEMU <code>riscv32imc-unknown-none-elf</code> (0 B <code>.data</code>, 0 B <code>.bss</code>, 0 B heap).</p>
   </section>
 
   <hr class="section-rule" aria-hidden="true">
 
   <section id="architecture" aria-labelledby="arch-title">
     <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure II · Grand Staff Architecture</span></div>
+      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>♪ Grand Staff Architecture</span></div>
       <h2 class="section-title" id="arch-title">Two voices in lockstep, UI to silicon.</h2>
       <p class="section-lede">Like a two-staff orchestral partitura, your shared <code>#![no_std]</code> UI melody (<code>Mio</code>) and the host-to-device workbench (<code>RavomIO</code>) stay harmonically aligned across every beat of development.</p>
     </div>
 
-    <!-- Grand Staff (双行总谱) Technical Architecture Diagram -->
+    <!-- Panoramic Grand Staff (双行总谱) Technical Architecture Diagram -->
     <figure class="arch-score">
-      <svg class="arch-score-svg" viewBox="0 0 800 250" role="img" aria-labelledby="arch-score-title arch-score-desc">
+      <svg class="arch-score-svg" viewBox="0 0 1140 246" role="img" aria-labelledby="arch-score-title arch-score-desc">
         <title id="arch-score-title">Grand staff architecture coupling Mio UI Engine and RavomIO CLI Workbench</title>
-        <desc id="arch-score-desc">An upper treble staff representing Mio UI Engine (Compose, Motion, Rasterize, 0 B Idle) coupled vertically across four measures to a lower bass staff representing RavomIO CLI Workbench (Verify, Simulate, Compile, Silicon).</desc>
+        <desc id="arch-score-desc">An upper treble staff representing Mio UI Engine coupled vertically across four measures to a lower bass staff representing RavomIO CLI Workbench.</desc>
 
         <!-- Orchestral System Brace & Shared Left Barline -->
-        <path class="system-brace" d="M 27 42 C 17 44 19 111 11 125 C 19 139 17 206 27 208"/>
-        <line class="barline" x1="33" y1="42" x2="33" y2="208" style="opacity:0.65"/>
+        <path class="system-brace" d="M 29 42 C 18 44 20 110 11 124 C 20 138 18 204 29 206"/>
+        <line class="barline" x1="36" y1="42" x2="36" y2="206" style="opacity:0.65"/>
 
-        <!-- Voice I Header & Upper Five-Line Staff (y = 42, 52, 62, 72, 82) -->
-        <text x="36" y="22"><tspan class="voice-title">Voice I · Mio UI Engine</tspan><tspan class="voice-sub">   #![no_std] · 0 B heap · shared src/model.rs &amp; src/view.rs</tspan></text>
-        <line class="staff-line" x1="33" y1="42" x2="782" y2="42"/>
-        <line class="staff-line" x1="33" y1="52" x2="782" y2="52"/>
-        <line class="staff-line" x1="33" y1="62" x2="782" y2="62"/>
-        <line class="staff-line" x1="33" y1="72" x2="782" y2="72"/>
-        <line class="staff-line" x1="33" y1="82" x2="782" y2="82"/>
+        <!-- Upper Staff: ♩ Mio UI Engine (y = 42, 52, 62, 72, 82) -->
+        <text x="40" y="22"><tspan class="voice-title">♩ Mio UI Engine</tspan><tspan class="voice-sub">   #![no_std] · 0 B heap · shared src/model.rs &amp; src/view.rs</tspan></text>
+        <line class="staff-line" x1="36" y1="42" x2="1122" y2="42"/>
+        <line class="staff-line" x1="36" y1="52" x2="1122" y2="52"/>
+        <line class="staff-line" x1="36" y1="62" x2="1122" y2="62"/>
+        <line class="staff-line" x1="36" y1="72" x2="1122" y2="72"/>
+        <line class="staff-line" x1="36" y1="82" x2="1122" y2="82"/>
 
         <!-- Upper Treble Clef -->
-        <path class="system-brace" d="M 54 75 C 50 74 49 70 52 68 C 56 65 61 68 61 73 C 61 79 54 83 48 80 C 43 78 42 70 46 63 C 51 55 59 46 58 34 C 57 27 53 25 51 31 C 50 37 54 58 55 90 C 55 95 50 97 47 94"/>
-        <circle class="notehead" cx="46.8" cy="93.5" r="1.8"/>
+        <path class="system-brace" d="M 60 75 C 56 74 55 70 58 68 C 62 65 67 68 67 73 C 67 79 60 83 54 80 C 49 78 48 70 52 63 C 57 55 65 46 64 34 C 63 27 59 25 57 31 C 56 37 60 58 61 90 C 61 95 56 97 53 94"/>
+        <circle class="notehead" cx="52.8" cy="93.5" r="1.8"/>
 
-        <!-- Voice II Header & Lower Five-Line Staff (y = 168, 178, 188, 198, 208) -->
-        <text x="36" y="140"><tspan class="voice-title">Voice II · RavomIO Workbench</tspan><tspan class="voice-sub">   mio &amp; mio-ui CLI · desktop host → bare-metal silicon</tspan></text>
-        <line class="staff-line" x1="33" y1="168" x2="782" y2="168"/>
-        <line class="staff-line" x1="33" y1="178" x2="782" y2="178"/>
-        <line class="staff-line" x1="33" y1="188" x2="782" y2="188"/>
-        <line class="staff-line" x1="33" y1="198" x2="782" y2="198"/>
-        <line class="staff-line" x1="33" y1="208" x2="782" y2="208"/>
+        <!-- Lower Staff: ♫ RavomIO Workbench (y = 166, 176, 186, 196, 206) -->
+        <text x="40" y="140"><tspan class="voice-title">♫ RavomIO Workbench</tspan><tspan class="voice-sub">   mio &amp; mio-ui CLI · desktop window → headless CI → bare-metal silicon</tspan></text>
+        <line class="staff-line" x1="36" y1="166" x2="1122" y2="166"/>
+        <line class="staff-line" x1="36" y1="176" x2="1122" y2="176"/>
+        <line class="staff-line" x1="36" y1="186" x2="1122" y2="186"/>
+        <line class="staff-line" x1="36" y1="196" x2="1122" y2="196"/>
+        <line class="staff-line" x1="36" y1="206" x2="1122" y2="206"/>
 
         <!-- Lower Geometric Bass Clef (𝄢) -->
-        <circle class="notehead" cx="47" cy="178" r="2.3"/>
-        <path class="system-brace" d="M 47 178 C 47 169 59 167 61 177 C 63 187 54 198 45 204"/>
-        <circle class="notehead" cx="66.5" cy="173" r="1.5"/>
-        <circle class="notehead" cx="66.5" cy="183" r="1.5"/>
+        <circle class="notehead" cx="52" cy="176" r="2.3"/>
+        <path class="system-brace" d="M 52 176 C 52 167 64 165 66 175 C 68 185 59 196 50 202"/>
+        <circle class="notehead" cx="72" cy="171" r="1.5"/>
+        <circle class="notehead" cx="72" cy="181" r="1.5"/>
 
         <!-- Synchronized Grand-Staff Measure Barlines -->
-        <line class="barline" x1="84" y1="42" x2="84" y2="82"/>
-        <line class="barline" x1="84" y1="168" x2="84" y2="208"/>
-        <line class="barline" x1="258" y1="42" x2="258" y2="82"/>
-        <line class="barline" x1="258" y1="168" x2="258" y2="208"/>
-        <line class="barline" x1="432" y1="42" x2="432" y2="82"/>
-        <line class="barline" x1="432" y1="168" x2="432" y2="208"/>
-        <line class="barline" x1="606" y1="42" x2="606" y2="82"/>
-        <line class="barline" x1="606" y1="168" x2="606" y2="208"/>
-        <line class="barline" x1="772" y1="42" x2="772" y2="82"/>
-        <line class="barline" x1="772" y1="168" x2="772" y2="208"/>
-        <line class="barline-heavy" x1="778" y1="41.5" x2="778" y2="82.5"/>
-        <line class="barline-heavy" x1="778" y1="167.5" x2="778" y2="208.5"/>
+        <line class="barline" x1="100" y1="42" x2="100" y2="82"/>
+        <line class="barline" x1="100" y1="166" x2="100" y2="206"/>
+        <line class="barline" x1="354" y1="42" x2="354" y2="82"/>
+        <line class="barline" x1="354" y1="166" x2="354" y2="206"/>
+        <line class="barline" x1="608" y1="42" x2="608" y2="82"/>
+        <line class="barline" x1="608" y1="166" x2="608" y2="206"/>
+        <line class="barline" x1="862" y1="42" x2="862" y2="82"/>
+        <line class="barline" x1="862" y1="166" x2="862" y2="206"/>
+        <line class="barline" x1="1110" y1="42" x2="1110" y2="82"/>
+        <line class="barline" x1="1110" y1="166" x2="1110" y2="206"/>
+        <line class="barline-heavy" x1="1117" y1="41.5" x2="1117" y2="82.5"/>
+        <line class="barline-heavy" x1="1117" y1="165.5" x2="1117" y2="206.5"/>
 
-        <!-- Vertical Harmonic Coupling Lines between UI Voice & CLI Voice -->
-        <line class="harmonic-link" x1="138" y1="84" x2="138" y2="166"/>
-        <line class="harmonic-link" x1="314" y1="84" x2="314" y2="166"/>
-        <line class="harmonic-link" x1="490" y1="84" x2="490" y2="166"/>
-        <line class="harmonic-link" x1="664" y1="84" x2="664" y2="166"/>
+        <!-- Vertical Harmonic Coupling Lines -->
+        <line class="harmonic-link" x1="204" y1="84" x2="204" y2="164"/>
+        <line class="harmonic-link" x1="466" y1="84" x2="466" y2="164"/>
+        <line class="harmonic-link" x1="726" y1="84" x2="726" y2="164"/>
+        <line class="harmonic-link" x1="972" y1="84" x2="972" y2="164"/>
 
-        <!-- Beat 1: Compose UI <-> Verify Budgets -->
+        <!-- Beat ♩: Compose UI <-> Verify Budgets -->
         <g>
-          <!-- Upper chord: Widgets + Icons + CJK -->
-          <ellipse class="notehead" cx="122" cy="77" rx="4.7" ry="3.3" transform="rotate(-18 122 77)"/>
-          <ellipse class="notehead" cx="122" cy="67" rx="4.7" ry="3.3" transform="rotate(-18 122 67)"/>
-          <line class="stem" x1="126.3" y1="76" x2="126.3" y2="44"/>
-          <ellipse class="notehead" cx="168" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 168 62)"/>
-          <line class="stem" x1="172.3" y1="61" x2="172.3" y2="40"/>
-          <line class="beam" x1="125.8" y1="44" x2="172.8" y2="40"/>
-          <text class="beat-label" x="96" y="101">1. Compose UI</text>
-          <text class="beat-detail" x="96" y="114">27 widgets · PackedFont</text>
+          <ellipse class="notehead" cx="168" cy="77" rx="5" ry="3.5" transform="rotate(-18 168 77)"/>
+          <ellipse class="notehead" cx="168" cy="67" rx="5" ry="3.5" transform="rotate(-18 168 67)"/>
+          <line class="stem" x1="172.6" y1="76" x2="172.6" y2="44"/>
+          <ellipse class="notehead" cx="246" cy="62" rx="5" ry="3.5" transform="rotate(-18 246 62)"/>
+          <line class="stem" x1="250.6" y1="61" x2="250.6" y2="40"/>
+          <line class="beam" x1="172" y1="44" x2="251.2" y2="40"/>
+          <text class="beat-label" x="122" y="101">♩ Compose UI</text>
+          <text class="beat-detail" x="122" y="114">27 widgets · 298 icons · CJK PackedFont</text>
 
-          <!-- Lower: doctor & check --json -->
-          <ellipse class="notehead" cx="138" cy="193" rx="4.7" ry="3.3" transform="rotate(-18 138 193)"/>
-          <line class="stem" x1="142.3" y1="192" x2="142.3" y2="164"/>
-          <ellipse class="notehead-hollow" cx="192" cy="183" rx="4.8" ry="3.3" transform="rotate(-18 192 183)"/>
-          <line class="stem" x1="196.3" y1="182" x2="196.3" y2="156"/>
-          <text class="beat-label" x="96" y="227">doctor / check --json</text>
-          <text class="beat-detail" x="96" y="240">toolchain · glyph &amp; RAM guard</text>
+          <ellipse class="notehead" cx="182" cy="191" rx="5" ry="3.5" transform="rotate(-18 182 191)"/>
+          <line class="stem" x1="186.6" y1="190" x2="186.6" y2="162"/>
+          <ellipse class="notehead-hollow" cx="264" cy="181" rx="5.1" ry="3.5" transform="rotate(-18 264 181)"/>
+          <line class="stem" x1="268.6" y1="180" x2="268.6" y2="154"/>
+          <text class="beat-label" x="122" y="225">doctor / check --json</text>
+          <text class="beat-detail" x="122" y="238">toolchain · CJK glyph &amp; static RAM guard</text>
         </g>
 
-        <!-- Beat 2: Animator Motion <-> Desktop Preview, Sim & Replay -->
+        <!-- Beat ♪: Zero-Heap Motion <-> Preview, Sim & Replay -->
         <g>
-          <path class="slur" d="M 294 86 Q 332 98 370 80"/>
-          <ellipse class="notehead" cx="294" cy="72" rx="4.7" ry="3.3" transform="rotate(-18 294 72)"/>
-          <line class="stem" x1="298.3" y1="71" x2="298.3" y2="44"/>
-          <ellipse class="notehead" cx="332" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 332 62)"/>
-          <line class="stem" x1="336.3" y1="61" x2="336.3" y2="40"/>
-          <ellipse class="notehead" cx="370" cy="52" rx="4.7" ry="3.3" transform="rotate(-18 370 52)"/>
-          <line class="stem" x1="374.3" y1="51" x2="374.3" y2="36"/>
-          <line class="beam" x1="297.8" y1="44" x2="374.8" y2="36"/>
-          <text class="beat-label" x="270" y="101">2. Zero-Heap Motion</text>
-          <text class="beat-detail" x="270" y="114">Animator · Q16 · dirty rect</text>
+          <path class="slur" d="M 412 86 Q 474 98 536 80"/>
+          <ellipse class="notehead" cx="412" cy="72" rx="5" ry="3.5" transform="rotate(-18 412 72)"/>
+          <line class="stem" x1="416.6" y1="71" x2="416.6" y2="44"/>
+          <ellipse class="notehead" cx="474" cy="62" rx="5" ry="3.5" transform="rotate(-18 474 62)"/>
+          <line class="stem" x1="478.6" y1="61" x2="478.6" y2="40"/>
+          <ellipse class="notehead" cx="536" cy="52" rx="5" ry="3.5" transform="rotate(-18 536 52)"/>
+          <line class="stem" x1="540.6" y1="51" x2="540.6" y2="36"/>
+          <line class="beam" x1="416" y1="44" x2="541.2" y2="36"/>
+          <text class="beat-label" x="376" y="101">♪ Zero-Heap Motion</text>
+          <text class="beat-detail" x="376" y="114">Animator&lt;SLOTS, DIRTY&gt; · Q16 no-FPU</text>
 
-          <ellipse class="notehead" cx="300" cy="188" rx="4.7" ry="3.3" transform="rotate(-18 300 188)"/>
-          <line class="stem" x1="304.3" y1="187" x2="304.3" y2="162"/>
-          <ellipse class="notehead" cx="352" cy="178" rx="4.7" ry="3.3" transform="rotate(-18 352 178)"/>
-          <line class="stem" x1="356.3" y1="177" x2="356.3" y2="157"/>
-          <line class="beam" x1="303.8" y1="162" x2="356.8" y2="157"/>
-          <text class="beat-label" x="270" y="227">preview · sim · replay</text>
-          <text class="beat-detail" x="270" y="240">winit window · 6-frame CI</text>
+          <ellipse class="notehead" cx="430" cy="186" rx="5" ry="3.5" transform="rotate(-18 430 186)"/>
+          <line class="stem" x1="434.6" y1="185" x2="434.6" y2="160"/>
+          <ellipse class="notehead" cx="512" cy="176" rx="5" ry="3.5" transform="rotate(-18 512 176)"/>
+          <line class="stem" x1="516.6" y1="175" x2="516.6" y2="155"/>
+          <line class="beam" x1="434" y1="160" x2="517.2" y2="155"/>
+          <text class="beat-label" x="376" y="225">preview · sim · replay</text>
+          <text class="beat-detail" x="376" y="238">0-board winit window · 6-frame headless CI</text>
         </g>
 
-        <!-- Beat 3: Stack Strip/Page Raster <-> Locked Firmware Build -->
+        <!-- Beat ♫: Stack Rasterizer <-> Locked Firmware Build -->
         <g>
-          <rect class="hatch-zone" x="446" y="62" width="144" height="10" fill="url(#ink-hatch-cross)"/>
-          <ellipse class="notehead" cx="468" cy="57" rx="4.7" ry="3.3" transform="rotate(-18 468 57)"/>
-          <line class="stem" x1="463.7" y1="58" x2="463.7" y2="85"/>
-          <ellipse class="notehead" cx="508" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 508 62)"/>
-          <line class="stem" x1="503.7" y1="63" x2="503.7" y2="88"/>
-          <ellipse class="notehead" cx="548" cy="67" rx="4.7" ry="3.3" transform="rotate(-18 548 67)"/>
-          <line class="stem" x1="543.7" y1="68" x2="543.7" y2="91"/>
-          <line class="beam" x1="463.2" y1="85" x2="544.2" y2="91"/>
-          <text class="beat-label" x="444" y="101">3. Stack Rasterizer</text>
-          <text class="beat-detail" x="444" y="114">128 B page · 2,272 B strip</text>
+          <rect class="hatch-zone" x="630" y="62" width="208" height="10" fill="url(#ink-hatch-cross)"/>
+          <ellipse class="notehead" cx="668" cy="57" rx="5" ry="3.5" transform="rotate(-18 668 57)"/>
+          <line class="stem" x1="663.4" y1="58" x2="663.4" y2="85"/>
+          <ellipse class="notehead" cx="728" cy="62" rx="5" ry="3.5" transform="rotate(-18 728 62)"/>
+          <line class="stem" x1="723.4" y1="63" x2="723.4" y2="88"/>
+          <ellipse class="notehead" cx="788" cy="67" rx="5" ry="3.5" transform="rotate(-18 788 67)"/>
+          <line class="stem" x1="783.4" y1="68" x2="783.4" y2="91"/>
+          <line class="beam" x1="662.8" y1="85" x2="784" y2="91"/>
+          <text class="beat-label" x="630" y="101">♫ Stack Rasterizer</text>
+          <text class="beat-detail" x="630" y="114">128 B Mono1 page · 2,272 B Rgb565 strip</text>
 
-          <rect class="hatch-zone" x="446" y="188" width="144" height="10" fill="url(#ink-hatch-single)"/>
-          <ellipse class="notehead" cx="476" cy="183" rx="4.7" ry="3.3" transform="rotate(-18 476 183)"/>
-          <line class="stem" x1="480.3" y1="182" x2="480.3" y2="158"/>
-          <ellipse class="notehead" cx="528" cy="173" rx="4.7" ry="3.3" transform="rotate(-18 528 173)"/>
-          <line class="stem" x1="532.3" y1="172" x2="532.3" y2="153"/>
-          <line class="beam" x1="479.8" y1="158" x2="532.8" y2="153"/>
-          <text class="beat-label" x="444" y="227">mio b --release --json</text>
-          <text class="beat-detail" x="444" y="240">RV32 · Cortex-M33 · fb0</text>
+          <rect class="hatch-zone" x="630" y="186" width="208" height="10" fill="url(#ink-hatch-single)"/>
+          <ellipse class="notehead" cx="684" cy="181" rx="5" ry="3.5" transform="rotate(-18 684 181)"/>
+          <line class="stem" x1="688.6" y1="180" x2="688.6" y2="156"/>
+          <ellipse class="notehead" cx="768" cy="171" rx="5" ry="3.5" transform="rotate(-18 768 171)"/>
+          <line class="stem" x1="772.6" y1="170" x2="772.6" y2="151"/>
+          <line class="beam" x1="688" y1="156" x2="773.2" y2="151"/>
+          <text class="beat-label" x="630" y="225">mio b --release --json</text>
+          <text class="beat-detail" x="630" y="238">RV32 · Cortex-M33 · Linux /dev/fb0</text>
         </g>
 
-        <!-- Beat 4: 0 B Idle Convergence <-> One-Command Silicon Run -->
+        <!-- Beat 𝄐: Silent Rest (0 B) <-> One-Command Silicon Run -->
         <g>
-          <ellipse class="notehead-hollow" cx="642" cy="67" rx="4.8" ry="3.3" transform="rotate(-18 642 67)"/>
-          <line class="stem" x1="646.3" y1="66" x2="646.3" y2="41"/>
-          <rect class="notehead" x="706" y="52" width="13" height="5"/>
-          <path class="slur" d="M 702 36 A 10 7.5 0 0 1 723 36"/>
-          <circle class="notehead" cx="712.5" cy="35" r="1.5"/>
-          <text class="beat-label" x="618" y="101">4. Silent Rest (0 B)</text>
-          <text class="beat-detail" x="618" y="114">0 B/frame when settled</text>
+          <ellipse class="notehead-hollow" cx="924" cy="67" rx="5.1" ry="3.5" transform="rotate(-18 924 67)"/>
+          <line class="stem" x1="928.6" y1="66" x2="928.6" y2="41"/>
+          <rect class="notehead" x="1016" y="52" width="14" height="5.5"/>
+          <path class="slur" d="M 1012 36 A 11 8 0 0 1 1034 36"/>
+          <circle class="notehead" cx="1023" cy="35" r="1.6"/>
+          <text class="beat-label" x="884" y="101">𝄂 Silent Rest (0 B)</text>
+          <text class="beat-detail" x="884" y="114">0 B/frame bus traffic when idle</text>
 
-          <ellipse class="notehead" cx="652" cy="178" rx="4.7" ry="3.3" transform="rotate(-18 652 178)"/>
-          <line class="stem" x1="656.3" y1="177" x2="656.3" y2="152"/>
-          <ellipse class="notehead-hollow" cx="712" cy="173" rx="4.8" ry="3.3" transform="rotate(-18 712 173)"/>
-          <line class="stem" x1="716.3" y1="172" x2="716.3" y2="149"/>
-          <circle class="notehead" cx="765" cy="183" r="1.8"/>
-          <circle class="notehead" cx="765" cy="193" r="1.8"/>
-          <text class="beat-label" x="618" y="227">mio r --timings</text>
-          <text class="beat-detail" x="618" y="240">flash + serial stage latency</text>
+          <ellipse class="notehead" cx="936" cy="176" rx="5" ry="3.5" transform="rotate(-18 936 176)"/>
+          <line class="stem" x1="940.6" y1="175" x2="940.6" y2="150"/>
+          <ellipse class="notehead-hollow" cx="1024" cy="171" rx="5.1" ry="3.5" transform="rotate(-18 1024 171)"/>
+          <line class="stem" x1="1028.6" y1="170" x2="1028.6" y2="147"/>
+          <circle class="notehead" cx="1102" cy="181" r="1.9"/>
+          <circle class="notehead" cx="1102" cy="191" r="1.9"/>
+          <text class="beat-label" x="884" y="225">mio r --timings</text>
+          <text class="beat-detail" x="884" y="238">flash + first-serial-line stage latency</text>
         </g>
       </svg>
       <figcaption class="arch-caption">Harmonic coupling: a single <code>#![no_std]</code> view definition renders identically in desktop preview, headless CI replay, and bare-metal firmware.</figcaption>
@@ -399,7 +395,7 @@
             <span class="note-glyph" aria-hidden="true">♩</span>
             <h3>Mio</h3>
           </div>
-          <span class="pillar-tag">Voice I · mio-embedded</span>
+          <span class="pillar-tag">mio-embedded · mio-ui</span>
         </div>
         <div class="pillar-body">
           <p>Standalone <code>#![no_std]</code> immediate-mode graphics and animation engine with zero platform <code>#[cfg]</code> in its core.</p>
@@ -422,7 +418,7 @@
             <span class="note-glyph" aria-hidden="true">♫</span>
             <h3>RavomIO</h3>
           </div>
-          <span class="pillar-tag">Voice II · mio CLI</span>
+          <span class="pillar-tag">mio workbench CLI</span>
         </div>
         <div class="pillar-body">
           <p>Embedded Rust workbench turning scaffolding, desktop preview, diagnostics, and hardware flashing into one fluid loop.</p>
@@ -445,84 +441,84 @@
 
   <section id="start" aria-labelledby="start-title">
     <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure III · Four-Beat CLI Workflow</span></div>
+      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>♫ CLI Workflow</span></div>
       <h2 class="section-title" id="start-title">An embedded CLI that plays without friction.</h2>
       <p class="section-lede">No blind flash-and-pray cycles. Click any note on the CLI staff below to trace how <code>mio</code> and <code>mio-ui</code> carry an interface from zero-board preview to verified silicon.</p>
     </div>
 
-    <!-- Interactive Four-Beat CLI Five-Line Staff -->
+    <!-- Interactive Panoramic CLI Five-Line Staff (Pure Note Progression ♩ → ♪ → ♫ → ♬) -->
     <figure class="cli-score-figure">
-      <svg class="cli-staff-svg" viewBox="0 0 800 132" role="img" aria-labelledby="cli-staff-title">
-        <title id="cli-staff-title">Four-beat CLI workflow on a five-line musical staff</title>
+      <svg class="cli-staff-svg" viewBox="0 0 1140 128" role="img" aria-labelledby="cli-staff-title">
+        <title id="cli-staff-title">CLI workflow across four musical notes on a five-line staff</title>
 
-        <!-- Five-line staff (y = 42, 54, 66, 78, 90) -->
-        <line class="staff-line" x1="16" y1="42" x2="784" y2="42"/>
-        <line class="staff-line" x1="16" y1="54" x2="784" y2="54"/>
-        <line class="staff-line" x1="16" y1="66" x2="784" y2="66"/>
-        <line class="staff-line" x1="16" y1="78" x2="784" y2="78"/>
-        <line class="staff-line" x1="16" y1="90" x2="784" y2="90"/>
+        <!-- Five-line staff (y = 40, 52, 64, 76, 88) -->
+        <line class="staff-line" x1="12" y1="40" x2="1128" y2="40"/>
+        <line class="staff-line" x1="12" y1="52" x2="1128" y2="52"/>
+        <line class="staff-line" x1="12" y1="64" x2="1128" y2="64"/>
+        <line class="staff-line" x1="12" y1="76" x2="1128" y2="76"/>
+        <line class="staff-line" x1="12" y1="88" x2="1128" y2="88"/>
 
         <!-- Barlines -->
-        <line class="barline" x1="28" y1="42" x2="28" y2="90"/>
-        <line class="barline" x1="92" y1="42" x2="92" y2="90"/>
-        <line class="barline" x1="264" y1="42" x2="264" y2="90"/>
-        <line class="barline" x1="436" y1="42" x2="436" y2="90"/>
-        <line class="barline" x1="608" y1="42" x2="608" y2="90"/>
-        <line class="barline" x1="772" y1="42" x2="772" y2="90"/>
-        <line class="barline-heavy" x1="778" y1="41.5" x2="778" y2="90.5"/>
+        <line class="barline" x1="34" y1="40" x2="34" y2="88"/>
+        <line class="barline" x1="106" y1="40" x2="106" y2="88"/>
+        <line class="barline" x1="358" y1="40" x2="358" y2="88"/>
+        <line class="barline" x1="610" y1="40" x2="610" y2="88"/>
+        <line class="barline" x1="862" y1="40" x2="862" y2="88"/>
+        <line class="barline" x1="1110" y1="40" x2="1110" y2="88"/>
+        <line class="barline-heavy" x1="1117" y1="39.5" x2="1117" y2="88.5"/>
 
         <!-- Clef -->
-        <path class="phrase-arc" style="opacity:0.85;stroke-width:1.5" d="M 55 82 C 50 81 49 76 53 74 C 57 71 63 74 63 80 C 63 87 55 91 48 88 C 42 86 41 77 46 69 C 52 60 61 49 60 35 C 59 27 54 25 52 32 C 50 39 55 64 56 99 C 56 105 51 107 47 104"/>
-        <circle class="notehead" cx="46.8" cy="103.5" r="2"/>
+        <path class="phrase-arc" style="opacity:0.85;stroke-width:1.5" d="M 64 80 C 59 79 58 74 62 72 C 66 69 72 72 72 78 C 72 85 64 89 57 86 C 51 84 50 75 55 67 C 61 58 70 47 69 33 C 68 25 63 23 61 30 C 59 37 64 62 65 97 C 65 103 60 105 56 102"/>
+        <circle class="notehead" cx="55.8" cy="101.5" r="2"/>
 
-        <!-- Connecting slur arc across the 4 CLI beats -->
-        <path class="phrase-arc" d="M 156 96 C 280 112 520 112 686 84"/>
+        <!-- Connecting slur arc across the 4 CLI notes -->
+        <path class="phrase-arc" d="M 228 94 C 420 112 760 112 986 82"/>
 
-        <!-- Beat 1: Doctor & New -->
+        <!-- Note ♩: doctor & new -->
         <g class="cli-beat" data-beat="1">
-          <rect class="beat-focus-ring" x="98" y="8" width="160" height="116" rx="6"/>
-          <text x="178" y="25" text-anchor="middle"><tspan class="beat-num">♩ I · </tspan><tspan class="beat-cmd">doctor &amp; new</tspan></text>
-          <ellipse class="notehead" cx="174" cy="84" rx="5.4" ry="3.8" transform="rotate(-18 174 84)"/>
-          <line class="stem" x1="178.8" y1="83" x2="178.8" y2="49"/>
-          <text class="beat-role" x="178" y="114" text-anchor="middle">wizard · RV32 check</text>
+          <rect class="beat-focus-ring" x="116" y="6" width="232" height="114" rx="6"/>
+          <text x="232" y="23" text-anchor="middle"><tspan class="beat-num">♩ </tspan><tspan class="beat-cmd">doctor &amp; new</tspan></text>
+          <ellipse class="notehead" cx="230" cy="82" rx="5.6" ry="3.9" transform="rotate(-18 230 82)"/>
+          <line class="stem" x1="235" y1="81" x2="235" y2="47"/>
+          <text class="beat-role" x="232" y="112" text-anchor="middle">guided wizard · RV32 toolchain check</text>
         </g>
 
-        <!-- Beat 2: Preview & Sim -->
+        <!-- Note ♪: preview & sim -->
         <g class="cli-beat" data-beat="2">
-          <rect class="beat-focus-ring" x="270" y="8" width="160" height="116" rx="6"/>
-          <text x="350" y="25" text-anchor="middle"><tspan class="beat-num">♫ II · </tspan><tspan class="beat-cmd">preview &amp; sim</tspan></text>
-          <ellipse class="notehead" cx="324" cy="72" rx="5.4" ry="3.8" transform="rotate(-18 324 72)"/>
-          <line class="stem" x1="328.8" y1="71" x2="328.8" y2="43"/>
-          <ellipse class="notehead" cx="374" cy="66" rx="5.4" ry="3.8" transform="rotate(-18 374 66)"/>
-          <line class="stem" x1="378.8" y1="65" x2="378.8" y2="39"/>
-          <line class="beam" x1="328.2" y1="43" x2="379.4" y2="39"/>
-          <text class="beat-role" x="350" y="114" text-anchor="middle">0-board window · sim</text>
+          <rect class="beat-focus-ring" x="368" y="6" width="232" height="114" rx="6"/>
+          <text x="484" y="23" text-anchor="middle"><tspan class="beat-num">♪ </tspan><tspan class="beat-cmd">preview &amp; sim</tspan></text>
+          <ellipse class="notehead" cx="450" cy="70" rx="5.6" ry="3.9" transform="rotate(-18 450 70)"/>
+          <line class="stem" x1="455" y1="69" x2="455" y2="41"/>
+          <ellipse class="notehead" cx="518" cy="64" rx="5.6" ry="3.9" transform="rotate(-18 518 64)"/>
+          <line class="stem" x1="523" y1="63" x2="523" y2="37"/>
+          <line class="beam" x1="454.4" y1="41" x2="523.6" y2="37"/>
+          <text class="beat-role" x="484" y="112" text-anchor="middle">0-board desktop window · virtual clock</text>
         </g>
 
-        <!-- Beat 3: JSON Check & Pixel Replay -->
+        <!-- Note ♫: check & replay -->
         <g class="cli-beat" data-beat="3">
-          <rect class="beat-focus-ring" x="442" y="8" width="160" height="116" rx="6"/>
-          <text x="522" y="25" text-anchor="middle"><tspan class="beat-num">♬ III · </tspan><tspan class="beat-cmd">check &amp; replay</tspan></text>
-          <ellipse class="notehead" cx="486" cy="60" rx="5.2" ry="3.7" transform="rotate(-18 486 60)"/>
-          <line class="stem" x1="481.2" y1="61" x2="481.2" y2="88"/>
-          <ellipse class="notehead" cx="522" cy="54" rx="5.2" ry="3.7" transform="rotate(-18 522 54)"/>
-          <line class="stem" x1="517.2" y1="55" x2="517.2" y2="85"/>
-          <ellipse class="notehead" cx="558" cy="48" rx="5.2" ry="3.7" transform="rotate(-18 558 48)"/>
-          <line class="stem" x1="553.2" y1="49" x2="553.2" y2="82"/>
-          <line class="beam" x1="480.6" y1="88" x2="553.8" y2="82"/>
-          <line class="beam-thin" x1="480.6" y1="82.5" x2="553.8" y2="76.5"/>
-          <text class="beat-role" x="522" y="114" text-anchor="middle">CJK guard · 6-frame CI</text>
+          <rect class="beat-focus-ring" x="620" y="6" width="232" height="114" rx="6"/>
+          <text x="736" y="23" text-anchor="middle"><tspan class="beat-num">♫ </tspan><tspan class="beat-cmd">check &amp; replay</tspan></text>
+          <ellipse class="notehead" cx="688" cy="58" rx="5.4" ry="3.8" transform="rotate(-18 688 58)"/>
+          <line class="stem" x1="683" y1="59" x2="683" y2="86"/>
+          <ellipse class="notehead" cx="736" cy="52" rx="5.4" ry="3.8" transform="rotate(-18 736 52)"/>
+          <line class="stem" x1="731" y1="53" x2="731" y2="83"/>
+          <ellipse class="notehead" cx="784" cy="46" rx="5.4" ry="3.8" transform="rotate(-18 784 46)"/>
+          <line class="stem" x1="779" y1="47" x2="779" y2="80"/>
+          <line class="beam" x1="682.4" y1="86" x2="779.6" y2="80"/>
+          <line class="beam-thin" x1="682.4" y1="80.5" x2="779.6" y2="74.5"/>
+          <text class="beat-role" x="736" y="112" text-anchor="middle">CJK glyph guard · 6-frame pixel CI</text>
         </g>
 
-        <!-- Beat 4: Build, Flash & Timings -->
+        <!-- Note ♬: build & run -->
         <g class="cli-beat" data-beat="4">
-          <rect class="beat-focus-ring" x="614" y="8" width="150" height="116" rx="6"/>
-          <text x="689" y="25" text-anchor="middle"><tspan class="beat-num">𝅗𝅥 IV · </tspan><tspan class="beat-cmd">build &amp; run</tspan></text>
-          <ellipse class="notehead-hollow" cx="688" cy="54" rx="5.6" ry="3.9" transform="rotate(-18 688 54)"/>
-          <line class="stem" x1="683.2" y1="55" x2="683.2" y2="86"/>
-          <circle class="notehead" cx="765" cy="60" r="1.9"/>
-          <circle class="notehead" cx="765" cy="72" r="1.9"/>
-          <text class="beat-role" x="689" y="114" text-anchor="middle">espflash · --timings</text>
+          <rect class="beat-focus-ring" x="872" y="6" width="224" height="114" rx="6"/>
+          <text x="984" y="23" text-anchor="middle"><tspan class="beat-num">♬ </tspan><tspan class="beat-cmd">build &amp; run</tspan></text>
+          <ellipse class="notehead-hollow" cx="984" cy="52" rx="5.8" ry="4" transform="rotate(-18 984 52)"/>
+          <line class="stem" x1="979" y1="53" x2="979" y2="84"/>
+          <circle class="notehead" cx="1102" cy="58" r="1.9"/>
+          <circle class="notehead" cx="1102" cy="70" r="1.9"/>
+          <text class="beat-role" x="984" y="112" text-anchor="middle">espflash deploy · stage --timings</text>
         </g>
       </svg>
     </figure>
@@ -530,50 +526,49 @@
     <div class="workflow-steps">
       <div class="workflow-step" data-step="1">
         <div class="workflow-step-head">
-          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♩</span><span>1. Doctor &amp; guided scaffold</span></span>
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♩</span><span>Doctor &amp; guided scaffold</span></span>
           <button class="copy-snippet" type="button">copy</button>
         </div>
         <pre><code>mio doctor --json
-mio new                           # interactive wizard (Esc to step back)
-mio new dashboard --ui            # non-blocking flags for scripts &amp; CI</code></pre>
-        <div class="workflow-output">→ <strong>{"schema_version":1,"ok":true}</strong> · checks RV32 target &amp; espflash without mutating host</div>
+mio new                      # interactive wizard (Esc back)
+mio new dashboard --ui       # non-blocking flags for CI</code></pre>
+        <div class="workflow-output">→ <strong>{"schema_version":1,"ok":true}</strong> · checks RV32 target &amp; espflash cleanly</div>
         <p class="workflow-step-note">Generates <code>mio.toml</code> plus shared <code>src/model.rs</code> and <code>src/view.rs</code> ready for desktop and ESP32-C3.</p>
       </div>
 
       <div class="workflow-step" data-step="2">
         <div class="workflow-step-head">
-          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♫</span><span>2. Instant desktop preview &amp; sim</span></span>
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♪</span><span>Instant desktop preview &amp; sim</span></span>
           <button class="copy-snippet" type="button">copy</button>
         </div>
         <pre><code>cd dashboard
-mio preview                       # native desktop window, no board needed
-mio sim --speed 2                 # controlled virtual clock (pause / step)</code></pre>
+mio preview                  # native window, no board needed
+mio sim --speed 2            # virtual clock (pause / step)</code></pre>
         <div class="workflow-output">→ <strong>284×240 RGB565</strong> live window · 4-line strip render · zero flash-wait loop</div>
         <p class="workflow-step-note">Iterate on layout, animations, and state transitions at native host speed before touching hardware.</p>
       </div>
 
       <div class="workflow-step" data-step="3">
         <div class="workflow-step-head">
-          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♬</span><span>3. AI-native checks &amp; pixel replay</span></span>
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♫</span><span>AI-native checks &amp; pixel replay</span></span>
           <button class="copy-snippet" type="button">copy</button>
         </div>
         <pre><code>mio-ui new panel --template dashboard --display rgb565
-cd panel
-mio-ui check --json
+cd panel &amp;&amp; mio-ui check --json
 mio-ui replay dashboard --json</code></pre>
-        <div class="workflow-output">→ <strong>{"status":"ok","frames_checked":6}</strong> · static 2,272 B budget &amp; CJK <code>file:line:col</code> check</div>
+        <div class="workflow-output">→ <strong>{"status":"ok","frames_checked":6}</strong> · 2,272 B budget &amp; CJK <code>file:line:col</code></div>
         <p class="workflow-step-note">Headless verification catches missing CJK glyphs, license files, or pixel regressions in CI and agent loops.</p>
       </div>
 
       <div class="workflow-step" data-step="4">
         <div class="workflow-step-head">
-          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">𝅗𝅥</span><span>4. Build, flash &amp; stage timings</span></span>
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♬</span><span>Build, flash &amp; stage timings</span></span>
           <button class="copy-snippet" type="button">copy</button>
         </div>
         <pre><code>mio b --release --json
-mio b --release --catcat          # cross-compile ST7789 284×240 target
+mio b --release --catcat     # ST7789 284×240 target
 mio r --release -p /dev/ttyACM0 --timings</code></pre>
-        <div class="workflow-output">→ <strong>build → flash → first serial output</strong> timed end-to-end with structured exit codes</div>
+        <div class="workflow-output">→ <strong>build → flash → first serial output</strong> timed with structured exit codes</div>
         <p class="workflow-step-note">Failed builds never invoke the flasher; <code>mio m -b 115200</code> attaches a clean serial monitor anytime.</p>
       </div>
     </div>
@@ -596,7 +591,7 @@ mio r --release -p /dev/ttyACM0 --timings</code></pre>
 
   <section id="targets" aria-labelledby="targets-title">
     <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure IV · Targets &amp; Silicon</span></div>
+      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>♬ Targets &amp; Silicon</span></div>
       <h2 class="section-title" id="targets-title">One immediate-mode core across five hosts.</h2>
       <p class="section-lede">No window system or allocator required on embedded targets; full hot-switching and dirty-rect wireframe inspection on desktop.</p>
     </div>
@@ -650,7 +645,7 @@ mio r --release -p /dev/ttyACM0 --timings</code></pre>
   <hr class="section-rule" aria-hidden="true">
 
   <section id="open-source" class="coda" aria-labelledby="coda-title">
-    <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure V · Fine</span></div>
+    <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>𝄂 Fine · Open Source</span></div>
     <h2 class="section-title" id="coda-title">Built in the open.</h2>
     <p>Mio and RavomIO are Apache-2.0 licensed, built with reproducible <code>--locked</code> Cargo workspaces, CJK glyph coverage tests, and headless pixel baselines.</p>
     <div class="hero-actions">

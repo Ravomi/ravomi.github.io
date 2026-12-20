@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // 1. Interactive Hero Five-Line Score & subtle measure playhead
+  // 1. Interactive Panoramic Five-Line Score & measure playhead
   const stage = document.querySelector(".score-stage");
   if (stage) {
     const controls = stage.querySelector(".score-controls");
@@ -13,36 +13,36 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const notes = {
-      all: "Three-measure frame cadence: 128 B OLED pages → 2,272 B RGB565 strips → 0 B/frame bus silence at rest.",
-      mono1: "Measure I · 128×64 SSD1306 / SH1106 OLED renders in a 128 B stack page buffer (8× less RAM, 0 B heap).",
-      rgb565: "Measure II · 284×240 ST7789 SPI TFT streams 4-line RGB565 strips in 2,272 B of stack RAM (60× less RAM).",
-      idle: "Measure III · Animator dirty-rect tracking converges after transitions to 0 B/frame bus traffic.",
+      all: "128 B OLED stack pages → 2,272 B RGB565 4-line strips → 0 B/frame bus silence once animations settle.",
+      mono1: "♩ Mono1 · 128×64 SSD1306 / SH1106 OLED renders in a 128 B stack page buffer (8× less RAM, 0 B heap).",
+      rgb565: "♫ Rgb565 · 284×240 ST7789 SPI TFT streams 4-line RGB565 strips in 2,272 B of stack RAM (60× less RAM).",
+      idle: "𝄂 Idle · Animator dirty-rect tracking converges after transitions to 0 B/frame bus traffic.",
     };
 
     const anchors = {
-      mono1: { min: 126, max: 306, restX: 214 },
-      rgb565: { min: 340, max: 534, restX: 432 },
-      idle: { min: 568, max: 706, restX: 654 },
-      all: { min: 126, max: 706, restX: 214 },
+      mono1: { min: 156, max: 444, restX: 300 },
+      rgb565: { min: 494, max: 808, restX: 644 },
+      idle: { min: 862, max: 1072, restX: 997 },
+      all: { min: 156, max: 1072, restX: 300 },
     };
 
     const keyframes = [
-      [126, 124],
-      [144, 124],
-      [190, 108],
-      [236, 92],
-      [282, 76],
-      [324, 80],
-      [360, 84],
-      [396, 92],
-      [432, 100],
-      [468, 108],
-      [512, 68],
-      [552, 88],
-      [588, 108],
-      [620, 92],
-      [654, 82],
-      [706, 92],
+      [156, 118],
+      [186, 118],
+      [262, 102],
+      [338, 86],
+      [414, 70],
+      [468, 74],
+      [524, 78],
+      [584, 86],
+      [644, 94],
+      [704, 102],
+      [776, 62],
+      [836, 82],
+      [890, 102],
+      [940, 86],
+      [997, 76],
+      [1072, 86],
     ];
 
     function pitchAt(x) {
@@ -104,7 +104,7 @@
     function tick(now) {
       if (!reducedMotion.matches) {
         const range = anchors[currentMode] || anchors.all;
-        const duration = currentMode === "all" ? 7200 : 3200;
+        const duration = currentMode === "all" ? 7800 : 3200;
         const progress = ((now - startTs) % duration) / duration;
         const x = range.min + (range.max - range.min) * progress;
         setPlayhead(x);
@@ -172,7 +172,7 @@
     }
   }
 
-  // 3. Copy-to-clipboard buttons (hero command pill & workflow snippets)
+  // 3. Copy-to-clipboard buttons
   for (const btn of document.querySelectorAll("[data-copy-target], .copy-button, .copy-snippet")) {
     btn.addEventListener("click", async () => {
       const container = btn.closest(".install-command, .workflow-step");

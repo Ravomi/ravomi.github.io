@@ -85,9 +85,9 @@ a:hover {
 /* ---- Minimal Quiet Header ---- */
 
 header {
-  max-width: 980px;
+  width: min(84rem, calc(100% - 4rem));
   margin: 0 auto;
-  padding: 1.35rem 1.5rem 0.5rem;
+  padding: 1.25rem 0 0.4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -100,7 +100,7 @@ header {
 }
 
 .docs-staff-bar {
-  max-width: 980px;
+  width: min(84rem, calc(100% - 4rem));
   margin: 0 auto;
   height: 13px;
   background-image: linear-gradient(
@@ -203,9 +203,9 @@ header nav a[aria-current="true"] {
 /* ---- Main Column & Section Rhythm ---- */
 
 main.home-page {
-  max-width: 860px;
+  width: min(78rem, calc(100% - 4rem));
   margin: 0 auto;
-  padding: 0 1.5rem 5.5rem;
+  padding: 0 0 5.5rem;
 }
 
 main.home-page > section[id] {
@@ -249,17 +249,17 @@ hr.section-rule::before {
 /* ---- Centered Monochrome Hero & Unboxed Five-Line Score ---- */
 
 .hero {
-  min-height: min(76vh, 45rem);
+  min-height: min(80vh, 46rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem 0 1.5rem;
+  padding: 1.25rem 0 2rem;
 }
 
 .hero-kicker {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.4rem;
   font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -267,17 +267,17 @@ hr.section-rule::before {
 }
 
 .hero h1 {
-  font-size: clamp(2.15rem, 4.4vw, 2.75rem);
+  font-size: clamp(2.3rem, 4.2vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.12;
   margin: 0;
 }
 
-/* Unboxed pen-and-ink musical score floating on pure paper */
+/* Unboxed panoramic pen-and-ink musical score spanning full hero width */
 .score-stage {
-  width: min(100%, 760px);
-  margin: 1.15rem auto 1.25rem;
+  width: 100%;
+  margin: 0.9rem auto 0.95rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -488,26 +488,29 @@ hr.section-rule::before {
 }
 
 .trace-note {
-  margin: 0.55rem auto 0;
-  font-size: 0.8rem;
+  margin: 0.5rem auto 0;
+  font-size: 0.81rem;
   color: var(--muted);
   min-height: 1.5em;
-  max-width: 64ch;
+  max-width: 78ch;
+  text-wrap: balance;
   font-variant-numeric: tabular-nums;
 }
 
 .hero-tagline {
-  margin: 1.15rem 0 0;
-  font-size: 1.08rem;
+  margin: 1.05rem 0 0;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .hero-subtagline {
-  margin: 0.6rem auto 0;
-  max-width: 58ch;
-  font-size: 0.92rem;
+  margin: 0.5rem auto 0;
+  max-width: 52rem;
+  font-size: 0.93rem;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 /* ---- Signature Command Pill (jcode黑白比例) ---- */
@@ -515,7 +518,7 @@ hr.section-rule::before {
 .install-command {
   display: inline-flex;
   align-items: stretch;
-  margin-top: 1.65rem;
+  margin-top: 1.4rem;
   border: 1px solid var(--rule);
   background: var(--wash);
   max-width: 100%;
@@ -571,7 +574,7 @@ hr.section-rule::before {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.65rem;
-  margin-top: 1.35rem;
+  margin-top: 1.15rem;
 }
 
 .pill-button {
@@ -605,7 +608,7 @@ hr.section-rule::before {
 }
 
 .hero-meta {
-  margin: 1.35rem 0 0;
+  margin: 1.15rem 0 0;
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -681,6 +684,7 @@ hr.section-rule::before {
 
 .section-lede {
   margin: 0;
+  max-width: 76ch;
   font-size: 0.96rem;
   color: var(--muted);
 }
@@ -724,6 +728,21 @@ pre code {
 }
 
 /* ---- Pen-and-Ink Cross-Hatched Memory & Frame Budget Bars ---- */
+
+.budgets-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.budgets-split .section-head {
+  margin-bottom: 0;
+}
+
+.budgets-split .budget-race {
+  margin-top: 0.35rem;
+}
 
 .budget-race {
   display: grid;
@@ -1170,8 +1189,8 @@ pre code {
 
 .workflow-steps {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.95rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
 .workflow-step {
@@ -1363,9 +1382,9 @@ pre code {
 }
 
 footer {
-  max-width: 860px;
+  width: min(84rem, calc(100% - 4rem));
   margin: 4.5rem auto 0;
-  padding: 2rem 1.5rem 3.5rem;
+  padding: 2rem 0 3.5rem;
   border-top: 1px solid var(--rule);
   border-image: var(--horizontal-rule) 1;
   text-align: center;
@@ -1403,12 +1422,12 @@ footer {
   z-index: 20;
   position: fixed;
   top: 50%;
-  left: 1.75rem;
+  left: max(1.1rem, calc(50% - 47.5rem));
   transform: translateY(-50%);
   font-size: 0.73rem;
   line-height: 1.65;
   background: var(--vertical-rule) left center / 1px 100% no-repeat;
-  padding-left: 0.95rem;
+  padding-left: 0.85rem;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -1442,7 +1461,7 @@ footer {
   color: var(--ink);
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1460px) {
   .page-toc {
     display: none;
   }
@@ -1451,12 +1470,12 @@ footer {
 /* ---- Documentation Pages ---- */
 
 .docs-layout {
-  max-width: 980px;
+  width: min(82rem, calc(100% - 4rem));
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 4rem;
+  padding: 2.5rem 0 4rem;
   display: grid;
-  grid-template-columns: 13.5rem minmax(0, 1fr);
-  gap: clamp(1.75rem, 4vw, 4rem);
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 5rem);
 }
 
 .docs-nav h2 {
@@ -1492,7 +1511,7 @@ footer {
 
 .docs-content {
   min-width: 0;
-  max-width: 48rem;
+  max-width: 58rem;
   overflow-wrap: anywhere;
 }
 
@@ -1550,13 +1569,29 @@ footer {
 
 /* ---- Responsive Adjustments ---- */
 
+@media (max-width: 920px) {
+  .budgets-split,
+  .pillar-grid,
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   body {
     font-size: 14.5px;
   }
 
+  header,
+  .docs-staff-bar,
+  main.home-page,
+  .docs-layout,
+  footer {
+    width: calc(100% - 2rem);
+  }
+
   main.home-page {
-    padding: 0 1rem 4rem;
+    padding: 0 0 4rem;
   }
 
   main.home-page > section + section {
