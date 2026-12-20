@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLI Reference · Ravomi</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 <script src="../theme.js?v=3" defer></script>
 </head>
 <body>
@@ -14,33 +14,36 @@
   <nav aria-label="Main navigation">
     <a href="index.html" aria-current="true">Docs</a>
     <a href="../#budgets">Budgets</a>
-    <a href="../#start">Quick start</a>
+    <a href="../#architecture">Architecture</a>
+    <a href="../#start">CLI Score</a>
     <a href="https://github.com/Ravomi/Mio">Mio</a>
     <a href="https://github.com/Ravomi/RavomIO">RavomIO</a>
     <button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Ink dark</span></button>
   </nav>
 </header>
+<div class="docs-staff-bar" aria-hidden="true"></div>
 <main class="docs-layout">
   <aside><nav class="docs-nav" aria-label="Documentation"><h2>Overview</h2><ul><li><a href="index.html">Documentation</a></li><li><a href="start.html">Mio UI Engine</a></li><li><a href="new-project.html">RavomIO CLI</a></li></ul><h2>Guides</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="simulation-and-deploy.html">Preview, Sim &amp; Deploy</a></li></ul><h2>Reference</h2><ul><li><a href="cli.html" aria-current="page">CLI Reference</a></li><li><a href="contribute.html">Contributing</a></li></ul></nav></aside>
   <article class="docs-content"><h1 id="cli-reference">CLI Reference</h1>
 <h2 id="mio-ui-from-ravomimio"><code>mio-ui</code> (from <a href="https://github.com/Ravomi/Mio">Ravomi/Mio</a>)</h2>
 <ul>
-<li><code>mio-ui new [DIR] [--template &lt;NAME&gt;] [--display &lt;mono1|rgb565&gt;]</code> — Scaffold a standalone <code>#![no_std]</code> Mio UI project (interactive wizard if args omitted)</li>
-<li><code>mio-ui check [--json]</code> — Verify built-in CJK glyph coverage, font licenses, and static page/strip RAM budgets</li>
-<li><code>mio-ui replay &lt;TEMPLATE&gt;</code> — Run headless 6-frame pixel and business-logic regression</li>
-<li><code>mio-ui preview</code> — Launch a native desktop preview window</li>
+<li><code>mio-ui new</code> / <code>mio-ui n [DIR] [--template &lt;dashboard|blank&gt;] [--display &lt;mono1|rgb565&gt;]</code> — Scaffold a standalone <code>#![no_std]</code> Mio UI project (launches an interactive wizard when <code>DIR</code> is omitted in a terminal)</li>
+<li><code>mio-ui check [--json]</code> — Statically verify built-in CJK glyph coverage (with <code>file:line:column</code> diagnostics), font licenses, and page/strip RAM budgets</li>
+<li><code>mio-ui replay [CASE] [--json]</code> — Run headless 6-frame deterministic input and pixel-baseline regression without a window system</li>
+<li><code>mio-ui preview</code> — Launch a native desktop preview window (<code>winit</code> + <code>softbuffer</code>)</li>
 </ul>
 <h2 id="mio-from-ravomiravomio"><code>mio</code> (from <a href="https://github.com/Ravomi/RavomIO">Ravomi/RavomIO</a>)</h2>
 <ul>
-<li><code>mio doctor [--json]</code> — Check Rust toolchain, <code>riscv32imc-unknown-none-elf</code>, and <code>espflash</code></li>
-<li><code>mio new [DIR] [--board esp32-c3-devkitm-1] [--ui]</code> — Create a new ESP32-C3 serial or shared-UI firmware project</li>
-<li><code>mio b</code> / <code>mio build [--release] [--catcat] [--json]</code> — Build firmware</li>
-<li><code>mio f</code> / <code>mio flash [--release] [-p &lt;PORT&gt;]</code> — Build and flash firmware</li>
-<li><code>mio r</code> / <code>mio run [--release] [-p &lt;PORT&gt;] [--catcat]</code> — Build, flash, and monitor serial output</li>
-<li><code>mio m</code> / <code>mio monitor [-b 115200] [-p &lt;PORT&gt;]</code> — Monitor serial port</li>
-<li><code>mio c</code> / <code>mio clean</code> — Run <code>cargo clean</code></li>
-<li><code>mio preview</code> — Launch desktop preview for <code>--ui</code> projects</li>
-<li><code>mio sim [--speed &lt;N&gt;]</code> — Run virtual clock simulator for <code>--ui</code> projects</li>
+<li><code>mio doctor [--json]</code> — Check host Rust toolchain, <code>riscv32imc-unknown-none-elf</code>, and <code>espflash</code> without modifying the system</li>
+<li><code>mio new</code> / <code>mio n [DIR] [--board esp32-c3-devkitm-1] [--ui]</code> — Create an ESP32-C3 serial or shared-UI firmware project (guided wizard with <code>Esc</code> step-back if <code>DIR</code> is omitted)</li>
+<li><code>mio init</code> / <code>mio i [--board esp32-c3-devkitm-1]</code> — Initialize a serial firmware project in an empty directory</li>
+<li><code>mio preview</code> — Open the desktop UI preview without touching hardware or flashers</li>
+<li><code>mio sim [--speed &lt;1..100&gt;]</code> — Run controlled virtual-clock simulation (pause, single-step, reset)</li>
+<li><code>mio b</code> / <code>mio build [--release] [--catcat] [--json]</code> — Cross-compile firmware and report the artifact path</li>
+<li><code>mio f</code> / <code>mio flash [--release] [--catcat] [-p &lt;PORT&gt;]</code> — Build and flash firmware to the target device</li>
+<li><code>mio r</code> / <code>mio run [--release] [--catcat] [-p &lt;PORT&gt;] [--timings] [--json]</code> — Build, flash, and monitor serial output (with optional stage-by-stage timing up to first output)</li>
+<li><code>mio m</code> / <code>mio monitor [-b 115200] [-p &lt;PORT&gt;]</code> — Open serial monitor without rebuilding or reflashing</li>
+<li><code>mio c</code> / <code>mio clean</code> — Clean Cargo build artifacts while preserving project sources</li>
 </ul></article>
 </main>
 <footer>

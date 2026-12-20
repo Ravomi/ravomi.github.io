@@ -40,7 +40,7 @@ def render(name, label):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(label)} · Ravomi</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 <script src="../theme.js?v=3" defer></script>
 </head>
 <body>
@@ -49,12 +49,14 @@ def render(name, label):
   <nav aria-label="Main navigation">
     <a href="index.html" aria-current="true">Docs</a>
     <a href="../#budgets">Budgets</a>
-    <a href="../#start">Quick start</a>
+    <a href="../#architecture">Architecture</a>
+    <a href="../#start">CLI Score</a>
     <a href="https://github.com/Ravomi/Mio">Mio</a>
     <a href="https://github.com/Ravomi/RavomIO">RavomIO</a>
     <button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Ink dark</span></button>
   </nav>
 </header>
+<div class="docs-staff-bar" aria-hidden="true"></div>
 <main class="docs-layout">
   <aside><nav class="docs-nav" aria-label="Documentation">{''.join(nav)}</nav></aside>
   <article class="docs-content">{body}</article>

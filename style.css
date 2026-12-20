@@ -96,9 +96,23 @@ header {
 }
 
 .docs-page-header {
-  border-bottom: 1px solid var(--rule);
-  border-image: var(--horizontal-rule) 1;
-  padding-bottom: 1rem;
+  padding-bottom: 0.65rem;
+}
+
+.docs-staff-bar {
+  max-width: 980px;
+  margin: 0 auto;
+  height: 13px;
+  background-image: linear-gradient(
+    to bottom,
+    var(--staff-ink) 0, var(--staff-ink) 1px, transparent 1px, transparent 3px,
+    var(--staff-ink) 3px, var(--staff-ink) 4px, transparent 4px, transparent 6px,
+    var(--staff-ink) 6px, var(--staff-ink) 7px, transparent 7px, transparent 9px,
+    var(--staff-ink) 9px, var(--staff-ink) 10px, transparent 10px, transparent 12px,
+    var(--staff-ink) 12px, var(--staff-ink) 13px
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .brand {
@@ -203,10 +217,33 @@ main.home-page > section + section {
 }
 
 hr.section-rule {
+  position: relative;
   border: none;
-  height: 1px;
-  background: var(--horizontal-rule);
+  height: 17px;
   margin: 5.5rem 0;
+  background-image: linear-gradient(
+    to bottom,
+    var(--staff-ink) 0, var(--staff-ink) 1px, transparent 1px, transparent 4px,
+    var(--staff-ink) 4px, var(--staff-ink) 5px, transparent 5px, transparent 8px,
+    var(--staff-ink) 8px, var(--staff-ink) 9px, transparent 9px, transparent 12px,
+    var(--staff-ink) 12px, var(--staff-ink) 13px, transparent 13px, transparent 16px,
+    var(--staff-ink) 16px, var(--staff-ink) 17px
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+hr.section-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  transform: translateX(-50%);
+  border-left: 1px solid var(--faint);
+  border-right: 2px solid var(--ink);
+  opacity: 0.55;
 }
 
 /* ---- Centered Monochrome Hero & Unboxed Five-Line Score ---- */
@@ -787,7 +824,132 @@ pre code {
   color: var(--muted);
 }
 
-/* ---- Two-Pillar Architecture Cards (Crisp 1px Hairline Frames) ---- */
+/* ---- Grand Staff Technical Architecture & Two-Voice Cards ---- */
+
+.arch-score {
+  margin: 1.85rem 0 1.75rem;
+  padding: 0;
+}
+
+.arch-score-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.arch-score-svg .staff-line {
+  stroke: var(--staff-ink);
+  stroke-width: 1;
+}
+
+.arch-score-svg .barline {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+.arch-score-svg .barline-heavy {
+  stroke: currentColor;
+  stroke-width: 2.8;
+  opacity: 0.86;
+}
+
+.arch-score-svg .harmonic-link {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3.5;
+  opacity: 0.28;
+}
+
+.arch-score-svg .system-brace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.82;
+}
+
+.arch-score-svg .voice-title {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.arch-score-svg .voice-sub {
+  fill: var(--muted);
+  font-family: inherit;
+  font-size: 9.5px;
+}
+
+.arch-score-svg .beat-head {
+  fill: var(--faint);
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.arch-score-svg .beat-label {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.arch-score-svg .beat-detail {
+  fill: var(--muted);
+  font-family: inherit;
+  font-size: 9.2px;
+}
+
+.arch-score-svg .notehead {
+  fill: currentColor;
+}
+
+.arch-score-svg .notehead-hollow {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.arch-score-svg .stem {
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.arch-score-svg .beam {
+  stroke: currentColor;
+  stroke-width: 2.8;
+}
+
+.arch-score-svg .slur {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.arch-score-svg .hatch-zone {
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-opacity: 0.28;
+}
+
+.arch-caption {
+  margin: 0.55rem 0 0;
+  font-size: 0.79rem;
+  color: var(--muted);
+  text-align: center;
+}
 
 .pillar-grid {
   display: grid;
@@ -797,25 +959,63 @@ pre code {
 }
 
 .pillar-card {
-  padding: 1.35rem 1.4rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--bg);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  overflow: hidden;
 }
 
-.pillar-top {
+.pillar-staff-band {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--wash-subtle);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0, transparent 7px,
+    var(--rule-soft) 7px, var(--rule-soft) 8px, transparent 8px, transparent 13px,
+    var(--rule-soft) 13px, var(--rule-soft) 14px, transparent 14px, transparent 19px,
+    var(--rule-soft) 19px, var(--rule-soft) 20px, transparent 20px, transparent 25px,
+    var(--rule-soft) 25px, var(--rule-soft) 26px, transparent 26px, transparent 31px,
+    var(--rule-soft) 31px, var(--rule-soft) 32px, transparent 32px
+  );
+}
+
+.pillar-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.82rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.pillar-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
 }
 
 .pillar-card h3 {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
 }
 
 .pillar-tag {
@@ -824,20 +1024,20 @@ pre code {
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 0.08rem 0.55rem;
-  background: var(--wash-subtle);
+  background: var(--bg);
   white-space: nowrap;
 }
 
 .pillar-card p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
 .pillar-list {
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
   padding-left: 1.1rem;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--ink);
   display: grid;
   gap: 0.35rem;
@@ -853,11 +1053,125 @@ pre code {
   gap: 1rem;
 }
 
-/* ---- Quick Start Command Blocks ---- */
+/* ---- CLI Four-Beat Musical Score & Elegant Developer Workflow ---- */
+
+.cli-score-figure {
+  margin: 1.75rem 0 1.4rem;
+}
+
+.cli-staff-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.cli-staff-svg .staff-line {
+  stroke: var(--staff-ink);
+  stroke-width: 1;
+}
+
+.cli-staff-svg .barline {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+.cli-staff-svg .barline-heavy {
+  stroke: currentColor;
+  stroke-width: 2.8;
+  opacity: 0.86;
+}
+
+.cli-staff-svg .cli-beat {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.cli-staff-svg[data-active-beat="1"] .cli-beat:not([data-beat="1"]),
+.cli-staff-svg[data-active-beat="2"] .cli-beat:not([data-beat="2"]),
+.cli-staff-svg[data-active-beat="3"] .cli-beat:not([data-beat="3"]),
+.cli-staff-svg[data-active-beat="4"] .cli-beat:not([data-beat="4"]) {
+  opacity: 0.32;
+}
+
+.cli-staff-svg .beat-num {
+  fill: var(--faint);
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.cli-staff-svg .beat-cmd {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.cli-staff-svg .beat-role {
+  fill: var(--muted);
+  font-family: inherit;
+  font-size: 9.2px;
+}
+
+.cli-staff-svg .notehead {
+  fill: currentColor;
+}
+
+.cli-staff-svg .notehead-hollow {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 1.65;
+}
+
+.cli-staff-svg .stem {
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.cli-staff-svg .beam {
+  stroke: currentColor;
+  stroke-width: 2.9;
+}
+
+.cli-staff-svg .beam-thin {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.cli-staff-svg .phrase-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.cli-staff-svg .beat-focus-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2.5;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cli-staff-svg[data-active-beat="1"] .cli-beat[data-beat="1"] .beat-focus-ring,
+.cli-staff-svg[data-active-beat="2"] .cli-beat[data-beat="2"] .beat-focus-ring,
+.cli-staff-svg[data-active-beat="3"] .cli-beat[data-beat="3"] .beat-focus-ring,
+.cli-staff-svg[data-active-beat="4"] .cli-beat[data-beat="4"] .beat-focus-ring {
+  opacity: 0.7;
+}
 
 .workflow-steps {
   display: grid;
-  gap: 1.35rem;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
 }
 
 .workflow-step {
@@ -865,33 +1179,55 @@ pre code {
   border-radius: var(--radius);
   background: var(--bg);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease;
+}
+
+.workflow-step:hover,
+.workflow-step.is-active {
+  border-color: var(--ink);
 }
 
 .workflow-step-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
+  gap: 0.65rem;
+  padding: 0.65rem 0.95rem;
   border-bottom: 1px solid var(--rule);
-  background: var(--wash-subtle);
-  font-size: 0.82rem;
+  background-color: var(--wash-subtle);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0, transparent 6px,
+    var(--rule-soft) 6px, var(--rule-soft) 7px, transparent 7px, transparent 12px,
+    var(--rule-soft) 12px, var(--rule-soft) 13px, transparent 13px, transparent 18px,
+    var(--rule-soft) 18px, var(--rule-soft) 19px, transparent 19px, transparent 24px,
+    var(--rule-soft) 24px, var(--rule-soft) 25px, transparent 25px, transparent 30px,
+    var(--rule-soft) 30px, var(--rule-soft) 31px, transparent 31px
+  );
+  font-size: 0.8rem;
 }
 
 .workflow-step-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   color: var(--ink);
+  min-width: 0;
 }
 
 .workflow-step-head .copy-snippet {
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   color: var(--muted);
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 5px;
-  padding: 0.15rem 0.6rem;
+  padding: 0.14rem 0.55rem;
   cursor: pointer;
+  flex: 0 0 auto;
 }
 
 .workflow-step-head .copy-snippet:hover {
@@ -903,15 +1239,69 @@ pre code {
   border: 0;
   border-radius: 0;
   background: var(--bg);
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 0.95rem;
+  flex: 1;
+}
+
+.workflow-step pre code {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.workflow-output {
+  padding: 0.45rem 0.95rem;
+  background: var(--wash-subtle);
+  border-top: 1px dashed var(--rule);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.workflow-output strong {
+  color: var(--ink);
 }
 
 .workflow-step-note {
   margin: 0;
-  padding: 0.55rem 1rem 0.7rem;
+  padding: 0.55rem 0.95rem 0.7rem;
   border-top: 1px solid var(--wash);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* Ergonomic CLI Chord Bar (Single-key aliases on a subtle 5-line staff strip) */
+.cli-chord-bar {
+  margin-top: 1.15rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  font-size: 0.78rem;
+}
+
+.cli-chord-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cli-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  color: var(--muted);
+}
+
+.cli-chords span {
+  white-space: nowrap;
 }
 
 /* ---- Hardware & Target Specification Matrix ---- */
@@ -1189,7 +1579,8 @@ footer {
     font-size: 0.76rem;
   }
 
-  .pillar-grid {
+  .pillar-grid,
+  .workflow-steps {
     grid-template-columns: 1fr;
   }
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ravomi builds Mio (zero-heap, #![no_std] Rust UI engine) and RavomIO (AI-native embedded Rust workbench) — render animated interfaces in 128 B of stack RAM, replay headlessly, and flash to silicon.">
+<meta name="description" content="Ravomi builds Mio (zero-heap, #![no_std] Rust UI engine) and RavomIO (AI-native embedded Rust workbench) — an elegant embedded development cadence from desktop preview to silicon.">
 <title>Ravomi · Mio &amp; RavomIO</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="theme.js?v=3" defer></script>
-<script src="trace.js?v=4" defer></script>
+<script src="trace.js?v=5" defer></script>
 </head>
 <body>
 <header>
@@ -16,7 +16,8 @@
   <nav aria-label="Main navigation">
     <a href="docs/">Docs</a>
     <a href="#budgets">Budgets</a>
-    <a href="#start">Quick start</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#start">CLI Score</a>
     <a href="https://github.com/Ravomi/Mio">Mio</a>
     <a href="https://github.com/Ravomi/RavomIO">RavomIO</a>
     <button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=1#moon"></use></svg><span>Ink dark</span></button>
@@ -25,11 +26,11 @@
 
 <nav class="page-toc" aria-label="Score sections">
   <ul>
-    <li><a href="#budgets">I. Frame budgets</a></li>
-    <li><a href="#architecture">II. Architecture</a></li>
-    <li><a href="#start">III. Quick start</a></li>
-    <li><a href="#targets">IV. Targets</a></li>
-    <li><a href="#open-source">V. Open source</a></li>
+    <li><a href="#budgets">♩ I. Frame budgets</a></li>
+    <li><a href="#architecture">♪ II. Architecture</a></li>
+    <li><a href="#start">♫ III. CLI workflow</a></li>
+    <li><a href="#targets">♬ IV. Targets</a></li>
+    <li><a href="#open-source">𝄂 V. Open source</a></li>
   </ul>
 </nav>
 
@@ -147,8 +148,8 @@
       <figcaption class="trace-note" aria-live="polite">Three-measure frame cadence: 128 B OLED pages → 2,272 B RGB565 strips → 0 B/frame bus silence at rest.</figcaption>
     </figure>
 
-    <p class="hero-tagline">Zero-heap embedded Rust UI and AI-native firmware workbench.</p>
-    <p class="hero-subtagline"><strong>Mio</strong> renders animated <code>#![no_std]</code> interfaces in 128 B of stack RAM. <strong>RavomIO</strong> previews, simulates, verifies with <code>--json</code>, and flashes them from one CLI.</p>
+    <p class="hero-tagline">Embedded Rust development, composed like a clean score.</p>
+    <p class="hero-subtagline"><strong>Mio</strong> renders animated <code>#![no_std]</code> interfaces in 128 B of stack RAM. <strong>RavomIO</strong> conducts desktop preview, virtual-clock simulation, <code>--json</code> verification, and flashing from one CLI.</p>
 
     <div class="install-command">
       <pre><code>mio new dashboard --ui &amp;&amp; cd dashboard &amp;&amp; mio preview</code></pre>
@@ -241,45 +242,200 @@
 
   <section id="architecture" aria-labelledby="arch-title">
     <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure II · Architecture</span></div>
-      <h2 class="section-title" id="arch-title">Unified from UI to silicon.</h2>
-      <p class="section-lede">Two focused Apache-2.0 repositories compose cleanly: a standalone zero-heap graphics engine and an AI-native embedded Rust CLI workbench.</p>
+      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure II · Grand Staff Architecture</span></div>
+      <h2 class="section-title" id="arch-title">Two voices in lockstep, UI to silicon.</h2>
+      <p class="section-lede">Like a two-staff orchestral partitura, your shared <code>#![no_std]</code> UI melody (<code>Mio</code>) and the host-to-device workbench (<code>RavomIO</code>) stay harmonically aligned across every beat of development.</p>
     </div>
+
+    <!-- Grand Staff (双行总谱) Technical Architecture Diagram -->
+    <figure class="arch-score">
+      <svg class="arch-score-svg" viewBox="0 0 800 250" role="img" aria-labelledby="arch-score-title arch-score-desc">
+        <title id="arch-score-title">Grand staff architecture coupling Mio UI Engine and RavomIO CLI Workbench</title>
+        <desc id="arch-score-desc">An upper treble staff representing Mio UI Engine (Compose, Motion, Rasterize, 0 B Idle) coupled vertically across four measures to a lower bass staff representing RavomIO CLI Workbench (Verify, Simulate, Compile, Silicon).</desc>
+
+        <!-- Orchestral System Brace & Shared Left Barline -->
+        <path class="system-brace" d="M 27 42 C 17 44 19 111 11 125 C 19 139 17 206 27 208"/>
+        <line class="barline" x1="33" y1="42" x2="33" y2="208" style="opacity:0.65"/>
+
+        <!-- Voice I Header & Upper Five-Line Staff (y = 42, 52, 62, 72, 82) -->
+        <text x="36" y="22"><tspan class="voice-title">Voice I · Mio UI Engine</tspan><tspan class="voice-sub">   #![no_std] · 0 B heap · shared src/model.rs &amp; src/view.rs</tspan></text>
+        <line class="staff-line" x1="33" y1="42" x2="782" y2="42"/>
+        <line class="staff-line" x1="33" y1="52" x2="782" y2="52"/>
+        <line class="staff-line" x1="33" y1="62" x2="782" y2="62"/>
+        <line class="staff-line" x1="33" y1="72" x2="782" y2="72"/>
+        <line class="staff-line" x1="33" y1="82" x2="782" y2="82"/>
+
+        <!-- Upper Treble Clef -->
+        <path class="system-brace" d="M 54 75 C 50 74 49 70 52 68 C 56 65 61 68 61 73 C 61 79 54 83 48 80 C 43 78 42 70 46 63 C 51 55 59 46 58 34 C 57 27 53 25 51 31 C 50 37 54 58 55 90 C 55 95 50 97 47 94"/>
+        <circle class="notehead" cx="46.8" cy="93.5" r="1.8"/>
+
+        <!-- Voice II Header & Lower Five-Line Staff (y = 168, 178, 188, 198, 208) -->
+        <text x="36" y="140"><tspan class="voice-title">Voice II · RavomIO Workbench</tspan><tspan class="voice-sub">   mio &amp; mio-ui CLI · desktop host → bare-metal silicon</tspan></text>
+        <line class="staff-line" x1="33" y1="168" x2="782" y2="168"/>
+        <line class="staff-line" x1="33" y1="178" x2="782" y2="178"/>
+        <line class="staff-line" x1="33" y1="188" x2="782" y2="188"/>
+        <line class="staff-line" x1="33" y1="198" x2="782" y2="198"/>
+        <line class="staff-line" x1="33" y1="208" x2="782" y2="208"/>
+
+        <!-- Lower Geometric Bass Clef (𝄢) -->
+        <circle class="notehead" cx="47" cy="178" r="2.3"/>
+        <path class="system-brace" d="M 47 178 C 47 169 59 167 61 177 C 63 187 54 198 45 204"/>
+        <circle class="notehead" cx="66.5" cy="173" r="1.5"/>
+        <circle class="notehead" cx="66.5" cy="183" r="1.5"/>
+
+        <!-- Synchronized Grand-Staff Measure Barlines -->
+        <line class="barline" x1="84" y1="42" x2="84" y2="82"/>
+        <line class="barline" x1="84" y1="168" x2="84" y2="208"/>
+        <line class="barline" x1="258" y1="42" x2="258" y2="82"/>
+        <line class="barline" x1="258" y1="168" x2="258" y2="208"/>
+        <line class="barline" x1="432" y1="42" x2="432" y2="82"/>
+        <line class="barline" x1="432" y1="168" x2="432" y2="208"/>
+        <line class="barline" x1="606" y1="42" x2="606" y2="82"/>
+        <line class="barline" x1="606" y1="168" x2="606" y2="208"/>
+        <line class="barline" x1="772" y1="42" x2="772" y2="82"/>
+        <line class="barline" x1="772" y1="168" x2="772" y2="208"/>
+        <line class="barline-heavy" x1="778" y1="41.5" x2="778" y2="82.5"/>
+        <line class="barline-heavy" x1="778" y1="167.5" x2="778" y2="208.5"/>
+
+        <!-- Vertical Harmonic Coupling Lines between UI Voice & CLI Voice -->
+        <line class="harmonic-link" x1="138" y1="84" x2="138" y2="166"/>
+        <line class="harmonic-link" x1="314" y1="84" x2="314" y2="166"/>
+        <line class="harmonic-link" x1="490" y1="84" x2="490" y2="166"/>
+        <line class="harmonic-link" x1="664" y1="84" x2="664" y2="166"/>
+
+        <!-- Beat 1: Compose UI <-> Verify Budgets -->
+        <g>
+          <!-- Upper chord: Widgets + Icons + CJK -->
+          <ellipse class="notehead" cx="122" cy="77" rx="4.7" ry="3.3" transform="rotate(-18 122 77)"/>
+          <ellipse class="notehead" cx="122" cy="67" rx="4.7" ry="3.3" transform="rotate(-18 122 67)"/>
+          <line class="stem" x1="126.3" y1="76" x2="126.3" y2="44"/>
+          <ellipse class="notehead" cx="168" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 168 62)"/>
+          <line class="stem" x1="172.3" y1="61" x2="172.3" y2="40"/>
+          <line class="beam" x1="125.8" y1="44" x2="172.8" y2="40"/>
+          <text class="beat-label" x="96" y="101">1. Compose UI</text>
+          <text class="beat-detail" x="96" y="114">27 widgets · PackedFont</text>
+
+          <!-- Lower: doctor & check --json -->
+          <ellipse class="notehead" cx="138" cy="193" rx="4.7" ry="3.3" transform="rotate(-18 138 193)"/>
+          <line class="stem" x1="142.3" y1="192" x2="142.3" y2="164"/>
+          <ellipse class="notehead-hollow" cx="192" cy="183" rx="4.8" ry="3.3" transform="rotate(-18 192 183)"/>
+          <line class="stem" x1="196.3" y1="182" x2="196.3" y2="156"/>
+          <text class="beat-label" x="96" y="227">doctor / check --json</text>
+          <text class="beat-detail" x="96" y="240">toolchain · glyph &amp; RAM guard</text>
+        </g>
+
+        <!-- Beat 2: Animator Motion <-> Desktop Preview, Sim & Replay -->
+        <g>
+          <path class="slur" d="M 294 86 Q 332 98 370 80"/>
+          <ellipse class="notehead" cx="294" cy="72" rx="4.7" ry="3.3" transform="rotate(-18 294 72)"/>
+          <line class="stem" x1="298.3" y1="71" x2="298.3" y2="44"/>
+          <ellipse class="notehead" cx="332" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 332 62)"/>
+          <line class="stem" x1="336.3" y1="61" x2="336.3" y2="40"/>
+          <ellipse class="notehead" cx="370" cy="52" rx="4.7" ry="3.3" transform="rotate(-18 370 52)"/>
+          <line class="stem" x1="374.3" y1="51" x2="374.3" y2="36"/>
+          <line class="beam" x1="297.8" y1="44" x2="374.8" y2="36"/>
+          <text class="beat-label" x="270" y="101">2. Zero-Heap Motion</text>
+          <text class="beat-detail" x="270" y="114">Animator · Q16 · dirty rect</text>
+
+          <ellipse class="notehead" cx="300" cy="188" rx="4.7" ry="3.3" transform="rotate(-18 300 188)"/>
+          <line class="stem" x1="304.3" y1="187" x2="304.3" y2="162"/>
+          <ellipse class="notehead" cx="352" cy="178" rx="4.7" ry="3.3" transform="rotate(-18 352 178)"/>
+          <line class="stem" x1="356.3" y1="177" x2="356.3" y2="157"/>
+          <line class="beam" x1="303.8" y1="162" x2="356.8" y2="157"/>
+          <text class="beat-label" x="270" y="227">preview · sim · replay</text>
+          <text class="beat-detail" x="270" y="240">winit window · 6-frame CI</text>
+        </g>
+
+        <!-- Beat 3: Stack Strip/Page Raster <-> Locked Firmware Build -->
+        <g>
+          <rect class="hatch-zone" x="446" y="62" width="144" height="10" fill="url(#ink-hatch-cross)"/>
+          <ellipse class="notehead" cx="468" cy="57" rx="4.7" ry="3.3" transform="rotate(-18 468 57)"/>
+          <line class="stem" x1="463.7" y1="58" x2="463.7" y2="85"/>
+          <ellipse class="notehead" cx="508" cy="62" rx="4.7" ry="3.3" transform="rotate(-18 508 62)"/>
+          <line class="stem" x1="503.7" y1="63" x2="503.7" y2="88"/>
+          <ellipse class="notehead" cx="548" cy="67" rx="4.7" ry="3.3" transform="rotate(-18 548 67)"/>
+          <line class="stem" x1="543.7" y1="68" x2="543.7" y2="91"/>
+          <line class="beam" x1="463.2" y1="85" x2="544.2" y2="91"/>
+          <text class="beat-label" x="444" y="101">3. Stack Rasterizer</text>
+          <text class="beat-detail" x="444" y="114">128 B page · 2,272 B strip</text>
+
+          <rect class="hatch-zone" x="446" y="188" width="144" height="10" fill="url(#ink-hatch-single)"/>
+          <ellipse class="notehead" cx="476" cy="183" rx="4.7" ry="3.3" transform="rotate(-18 476 183)"/>
+          <line class="stem" x1="480.3" y1="182" x2="480.3" y2="158"/>
+          <ellipse class="notehead" cx="528" cy="173" rx="4.7" ry="3.3" transform="rotate(-18 528 173)"/>
+          <line class="stem" x1="532.3" y1="172" x2="532.3" y2="153"/>
+          <line class="beam" x1="479.8" y1="158" x2="532.8" y2="153"/>
+          <text class="beat-label" x="444" y="227">mio b --release --json</text>
+          <text class="beat-detail" x="444" y="240">RV32 · Cortex-M33 · fb0</text>
+        </g>
+
+        <!-- Beat 4: 0 B Idle Convergence <-> One-Command Silicon Run -->
+        <g>
+          <ellipse class="notehead-hollow" cx="642" cy="67" rx="4.8" ry="3.3" transform="rotate(-18 642 67)"/>
+          <line class="stem" x1="646.3" y1="66" x2="646.3" y2="41"/>
+          <rect class="notehead" x="706" y="52" width="13" height="5"/>
+          <path class="slur" d="M 702 36 A 10 7.5 0 0 1 723 36"/>
+          <circle class="notehead" cx="712.5" cy="35" r="1.5"/>
+          <text class="beat-label" x="618" y="101">4. Silent Rest (0 B)</text>
+          <text class="beat-detail" x="618" y="114">0 B/frame when settled</text>
+
+          <ellipse class="notehead" cx="652" cy="178" rx="4.7" ry="3.3" transform="rotate(-18 652 178)"/>
+          <line class="stem" x1="656.3" y1="177" x2="656.3" y2="152"/>
+          <ellipse class="notehead-hollow" cx="712" cy="173" rx="4.8" ry="3.3" transform="rotate(-18 712 173)"/>
+          <line class="stem" x1="716.3" y1="172" x2="716.3" y2="149"/>
+          <circle class="notehead" cx="765" cy="183" r="1.8"/>
+          <circle class="notehead" cx="765" cy="193" r="1.8"/>
+          <text class="beat-label" x="618" y="227">mio r --timings</text>
+          <text class="beat-detail" x="618" y="240">flash + serial stage latency</text>
+        </g>
+      </svg>
+      <figcaption class="arch-caption">Harmonic coupling: a single <code>#![no_std]</code> view definition renders identically in desktop preview, headless CI replay, and bare-metal firmware.</figcaption>
+    </figure>
 
     <div class="pillar-grid">
       <article class="pillar-card">
-        <div class="pillar-top">
-          <h3>Mio</h3>
-          <span class="pillar-tag">mio-embedded · mio-ui</span>
+        <div class="pillar-staff-band">
+          <div class="pillar-voice">
+            <span class="note-glyph" aria-hidden="true">♩</span>
+            <h3>Mio</h3>
+          </div>
+          <span class="pillar-tag">Voice I · mio-embedded</span>
         </div>
-        <p>Standalone <code>#![no_std]</code> immediate-mode graphics and animation engine with zero platform <code>#[cfg]</code> in its core.</p>
-        <ul class="pillar-list">
-          <li>27 animated widgets &amp; 298 LTO-strippable vector icons</li>
-          <li><code>Animator&lt;SLOTS, DIRTY&gt;</code> &amp; Q16 fixed-point motion for no-FPU MCUs</li>
-          <li>Offline <code>cpui-fontconv</code> 1/2/4/8-bpp CJK <code>PackedFont</code> &amp; <code>Frame::record</code></li>
-          <li><code>mio-ui check --json</code> &amp; 6-frame headless pixel <code>replay</code></li>
-        </ul>
-        <div class="pillar-foot">
-          <a href="docs/start.html">Engine guide</a>
-          <a href="https://github.com/Ravomi/Mio">GitHub</a>
+        <div class="pillar-body">
+          <p>Standalone <code>#![no_std]</code> immediate-mode graphics and animation engine with zero platform <code>#[cfg]</code> in its core.</p>
+          <ul class="pillar-list">
+            <li>27 animated widgets &amp; 298 LTO-strippable vector icons</li>
+            <li><code>Animator&lt;SLOTS, DIRTY&gt;</code> &amp; Q16 fixed-point motion for no-FPU MCUs</li>
+            <li>Offline <code>cpui-fontconv</code> 1/2/4/8-bpp CJK <code>PackedFont</code> &amp; <code>Frame::record</code></li>
+            <li>Visual drag-and-drop <code>designer</code> exporting zero-heap Rust source</li>
+          </ul>
+          <div class="pillar-foot">
+            <a href="docs/start.html">Engine guide</a>
+            <a href="https://github.com/Ravomi/Mio">GitHub</a>
+          </div>
         </div>
       </article>
 
       <article class="pillar-card">
-        <div class="pillar-top">
-          <h3>RavomIO</h3>
-          <span class="pillar-tag">mio workbench</span>
+        <div class="pillar-staff-band">
+          <div class="pillar-voice">
+            <span class="note-glyph" aria-hidden="true">♫</span>
+            <h3>RavomIO</h3>
+          </div>
+          <span class="pillar-tag">Voice II · mio CLI</span>
         </div>
-        <p>ESP32-C3 &amp; shared-UI firmware CLI uniting project scaffolding, desktop simulation, machine-readable diagnostics, and flashing.</p>
-        <ul class="pillar-list">
-          <li>Share <code>src/model.rs</code> &amp; <code>src/view.rs</code> across desktop and firmware</li>
-          <li><code>mio doctor --json</code> &amp; <code>mio build --json</code> structured agent reports</li>
-          <li><code>mio preview</code> native window &amp; <code>mio sim --speed 2</code> virtual clock</li>
-          <li>One-command <code>espflash</code> deploy &amp; serial monitor (<code>mio b / f / r / m</code>)</li>
-        </ul>
-        <div class="pillar-foot">
-          <a href="docs/new-project.html">Workbench guide</a>
-          <a href="https://github.com/Ravomi/RavomIO">GitHub</a>
+        <div class="pillar-body">
+          <p>Embedded Rust workbench turning scaffolding, desktop preview, diagnostics, and hardware flashing into one fluid loop.</p>
+          <ul class="pillar-list">
+            <li>Share <code>src/model.rs</code> &amp; <code>src/view.rs</code> across desktop and ESP32-C3</li>
+            <li>Guided interactive wizard (<code>Esc</code> back) or non-blocking CI flags</li>
+            <li>Versioned <code>--json</code> reports on <code>doctor</code>, <code>build</code>, <code>check</code>, and <code>replay</code></li>
+            <li><code>mio r --timings</code> measures build, flash, and first-serial-line latency</li>
+          </ul>
+          <div class="pillar-foot">
+            <a href="docs/new-project.html">Workbench guide</a>
+            <a href="https://github.com/Ravomi/RavomIO">GitHub</a>
+          </div>
         </div>
       </article>
     </div>
@@ -289,38 +445,149 @@
 
   <section id="start" aria-labelledby="start-title">
     <div class="section-head">
-      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure III · Quick Start</span></div>
-      <h2 class="section-title" id="start-title">From scaffold to pixel replay in seconds.</h2>
-      <p class="section-lede">Try Mio standalone without hardware, or share one 284×240 interface between desktop preview and ESP32-C3 firmware with RavomIO.</p>
+      <div class="measure-kicker"><span class="mini-staff" aria-hidden="true"></span><span>Measure III · Four-Beat CLI Workflow</span></div>
+      <h2 class="section-title" id="start-title">An embedded CLI that plays without friction.</h2>
+      <p class="section-lede">No blind flash-and-pray cycles. Click any note on the CLI staff below to trace how <code>mio</code> and <code>mio-ui</code> carry an interface from zero-board preview to verified silicon.</p>
     </div>
 
-    <div class="workflow-steps">
-      <div class="workflow-step">
-        <div class="workflow-step-head">
-          <span class="workflow-step-title">1. Standalone UI project &amp; headless regression (mio-ui)</span>
-          <button class="copy-snippet" type="button">copy</button>
-        </div>
-        <pre><code>cargo build --locked -p mio-ui
-./target/debug/mio-ui new panel --template dashboard --display rgb565
-cd panel
-mio-ui check --json
-mio-ui replay dashboard
-mio-ui preview</code></pre>
-        <p class="workflow-step-note">Verifies CJK glyph coverage, font licenses, static RAM budgets, and 6-frame deterministic pixel baselines before opening a native <code>winit</code> + <code>softbuffer</code> window.</p>
-      </div>
+    <!-- Interactive Four-Beat CLI Five-Line Staff -->
+    <figure class="cli-score-figure">
+      <svg class="cli-staff-svg" viewBox="0 0 800 132" role="img" aria-labelledby="cli-staff-title">
+        <title id="cli-staff-title">Four-beat CLI workflow on a five-line musical staff</title>
 
-      <div class="workflow-step">
+        <!-- Five-line staff (y = 42, 54, 66, 78, 90) -->
+        <line class="staff-line" x1="16" y1="42" x2="784" y2="42"/>
+        <line class="staff-line" x1="16" y1="54" x2="784" y2="54"/>
+        <line class="staff-line" x1="16" y1="66" x2="784" y2="66"/>
+        <line class="staff-line" x1="16" y1="78" x2="784" y2="78"/>
+        <line class="staff-line" x1="16" y1="90" x2="784" y2="90"/>
+
+        <!-- Barlines -->
+        <line class="barline" x1="28" y1="42" x2="28" y2="90"/>
+        <line class="barline" x1="92" y1="42" x2="92" y2="90"/>
+        <line class="barline" x1="264" y1="42" x2="264" y2="90"/>
+        <line class="barline" x1="436" y1="42" x2="436" y2="90"/>
+        <line class="barline" x1="608" y1="42" x2="608" y2="90"/>
+        <line class="barline" x1="772" y1="42" x2="772" y2="90"/>
+        <line class="barline-heavy" x1="778" y1="41.5" x2="778" y2="90.5"/>
+
+        <!-- Clef -->
+        <path class="phrase-arc" style="opacity:0.85;stroke-width:1.5" d="M 55 82 C 50 81 49 76 53 74 C 57 71 63 74 63 80 C 63 87 55 91 48 88 C 42 86 41 77 46 69 C 52 60 61 49 60 35 C 59 27 54 25 52 32 C 50 39 55 64 56 99 C 56 105 51 107 47 104"/>
+        <circle class="notehead" cx="46.8" cy="103.5" r="2"/>
+
+        <!-- Connecting slur arc across the 4 CLI beats -->
+        <path class="phrase-arc" d="M 156 96 C 280 112 520 112 686 84"/>
+
+        <!-- Beat 1: Doctor & New -->
+        <g class="cli-beat" data-beat="1">
+          <rect class="beat-focus-ring" x="98" y="8" width="160" height="116" rx="6"/>
+          <text x="178" y="25" text-anchor="middle"><tspan class="beat-num">♩ I · </tspan><tspan class="beat-cmd">doctor &amp; new</tspan></text>
+          <ellipse class="notehead" cx="174" cy="84" rx="5.4" ry="3.8" transform="rotate(-18 174 84)"/>
+          <line class="stem" x1="178.8" y1="83" x2="178.8" y2="49"/>
+          <text class="beat-role" x="178" y="114" text-anchor="middle">wizard · RV32 check</text>
+        </g>
+
+        <!-- Beat 2: Preview & Sim -->
+        <g class="cli-beat" data-beat="2">
+          <rect class="beat-focus-ring" x="270" y="8" width="160" height="116" rx="6"/>
+          <text x="350" y="25" text-anchor="middle"><tspan class="beat-num">♫ II · </tspan><tspan class="beat-cmd">preview &amp; sim</tspan></text>
+          <ellipse class="notehead" cx="324" cy="72" rx="5.4" ry="3.8" transform="rotate(-18 324 72)"/>
+          <line class="stem" x1="328.8" y1="71" x2="328.8" y2="43"/>
+          <ellipse class="notehead" cx="374" cy="66" rx="5.4" ry="3.8" transform="rotate(-18 374 66)"/>
+          <line class="stem" x1="378.8" y1="65" x2="378.8" y2="39"/>
+          <line class="beam" x1="328.2" y1="43" x2="379.4" y2="39"/>
+          <text class="beat-role" x="350" y="114" text-anchor="middle">0-board window · sim</text>
+        </g>
+
+        <!-- Beat 3: JSON Check & Pixel Replay -->
+        <g class="cli-beat" data-beat="3">
+          <rect class="beat-focus-ring" x="442" y="8" width="160" height="116" rx="6"/>
+          <text x="522" y="25" text-anchor="middle"><tspan class="beat-num">♬ III · </tspan><tspan class="beat-cmd">check &amp; replay</tspan></text>
+          <ellipse class="notehead" cx="486" cy="60" rx="5.2" ry="3.7" transform="rotate(-18 486 60)"/>
+          <line class="stem" x1="481.2" y1="61" x2="481.2" y2="88"/>
+          <ellipse class="notehead" cx="522" cy="54" rx="5.2" ry="3.7" transform="rotate(-18 522 54)"/>
+          <line class="stem" x1="517.2" y1="55" x2="517.2" y2="85"/>
+          <ellipse class="notehead" cx="558" cy="48" rx="5.2" ry="3.7" transform="rotate(-18 558 48)"/>
+          <line class="stem" x1="553.2" y1="49" x2="553.2" y2="82"/>
+          <line class="beam" x1="480.6" y1="88" x2="553.8" y2="82"/>
+          <line class="beam-thin" x1="480.6" y1="82.5" x2="553.8" y2="76.5"/>
+          <text class="beat-role" x="522" y="114" text-anchor="middle">CJK guard · 6-frame CI</text>
+        </g>
+
+        <!-- Beat 4: Build, Flash & Timings -->
+        <g class="cli-beat" data-beat="4">
+          <rect class="beat-focus-ring" x="614" y="8" width="150" height="116" rx="6"/>
+          <text x="689" y="25" text-anchor="middle"><tspan class="beat-num">𝅗𝅥 IV · </tspan><tspan class="beat-cmd">build &amp; run</tspan></text>
+          <ellipse class="notehead-hollow" cx="688" cy="54" rx="5.6" ry="3.9" transform="rotate(-18 688 54)"/>
+          <line class="stem" x1="683.2" y1="55" x2="683.2" y2="86"/>
+          <circle class="notehead" cx="765" cy="60" r="1.9"/>
+          <circle class="notehead" cx="765" cy="72" r="1.9"/>
+          <text class="beat-role" x="689" y="114" text-anchor="middle">espflash · --timings</text>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="workflow-steps">
+      <div class="workflow-step" data-step="1">
         <div class="workflow-step-head">
-          <span class="workflow-step-title">2. Shared desktop &amp; ESP32-C3 firmware workflow (mio)</span>
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♩</span><span>1. Doctor &amp; guided scaffold</span></span>
           <button class="copy-snippet" type="button">copy</button>
         </div>
         <pre><code>mio doctor --json
-mio new dashboard --ui
-cd dashboard
-mio preview
-mio sim --speed 2
-mio b --release --catcat</code></pre>
-        <p class="workflow-step-note">Runs the same <code>src/model.rs</code> and <code>src/view.rs</code> on desktop, under a pause/step virtual clock, and cross-compiles for ESP32-C3 + ST7789.</p>
+mio new                           # interactive wizard (Esc to step back)
+mio new dashboard --ui            # non-blocking flags for scripts &amp; CI</code></pre>
+        <div class="workflow-output">→ <strong>{"schema_version":1,"ok":true}</strong> · checks RV32 target &amp; espflash without mutating host</div>
+        <p class="workflow-step-note">Generates <code>mio.toml</code> plus shared <code>src/model.rs</code> and <code>src/view.rs</code> ready for desktop and ESP32-C3.</p>
+      </div>
+
+      <div class="workflow-step" data-step="2">
+        <div class="workflow-step-head">
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♫</span><span>2. Instant desktop preview &amp; sim</span></span>
+          <button class="copy-snippet" type="button">copy</button>
+        </div>
+        <pre><code>cd dashboard
+mio preview                       # native desktop window, no board needed
+mio sim --speed 2                 # controlled virtual clock (pause / step)</code></pre>
+        <div class="workflow-output">→ <strong>284×240 RGB565</strong> live window · 4-line strip render · zero flash-wait loop</div>
+        <p class="workflow-step-note">Iterate on layout, animations, and state transitions at native host speed before touching hardware.</p>
+      </div>
+
+      <div class="workflow-step" data-step="3">
+        <div class="workflow-step-head">
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">♬</span><span>3. AI-native checks &amp; pixel replay</span></span>
+          <button class="copy-snippet" type="button">copy</button>
+        </div>
+        <pre><code>mio-ui new panel --template dashboard --display rgb565
+cd panel
+mio-ui check --json
+mio-ui replay dashboard --json</code></pre>
+        <div class="workflow-output">→ <strong>{"status":"ok","frames_checked":6}</strong> · static 2,272 B budget &amp; CJK <code>file:line:col</code> check</div>
+        <p class="workflow-step-note">Headless verification catches missing CJK glyphs, license files, or pixel regressions in CI and agent loops.</p>
+      </div>
+
+      <div class="workflow-step" data-step="4">
+        <div class="workflow-step-head">
+          <span class="workflow-step-title"><span class="note-glyph" aria-hidden="true">𝅗𝅥</span><span>4. Build, flash &amp; stage timings</span></span>
+          <button class="copy-snippet" type="button">copy</button>
+        </div>
+        <pre><code>mio b --release --json
+mio b --release --catcat          # cross-compile ST7789 284×240 target
+mio r --release -p /dev/ttyACM0 --timings</code></pre>
+        <div class="workflow-output">→ <strong>build → flash → first serial output</strong> timed end-to-end with structured exit codes</div>
+        <p class="workflow-step-note">Failed builds never invoke the flasher; <code>mio m -b 115200</code> attaches a clean serial monitor anytime.</p>
+      </div>
+    </div>
+
+    <div class="cli-chord-bar" aria-label="Single-key CLI aliases">
+      <span class="cli-chord-label"><span class="mini-staff" aria-hidden="true"></span><span>Short CLI Chords</span></span>
+      <div class="cli-chords">
+        <span><code>mio n</code> new</span>
+        <span><code>mio i</code> init</span>
+        <span><code>mio b</code> build</span>
+        <span><code>mio f</code> flash</span>
+        <span><code>mio r</code> run</span>
+        <span><code>mio m</code> monitor</span>
+        <span><code>mio c</code> clean</span>
       </div>
     </div>
   </section>

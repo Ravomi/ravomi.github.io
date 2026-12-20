@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // 1. Interactive Five-Line Score & subtle measure playhead
+  // 1. Interactive Hero Five-Line Score & subtle measure playhead
   const stage = document.querySelector(".score-stage");
   if (stage) {
     const controls = stage.querySelector(".score-controls");
@@ -26,7 +26,6 @@
       all: { min: 126, max: 706, restX: 214 },
     };
 
-    // Melody pitch curve y(x) matching engraved noteheads across the 5-line staff
     const keyframes = [
       [126, 124],
       [144, 124],
@@ -119,7 +118,61 @@
     }
   }
 
-  // 2. Copy-to-clipboard buttons (hero command pill & workflow snippets)
+  // 2. Interactive Four-Beat CLI Staff <-> CLI Movement Cards coupling
+  const cliStaff = document.querySelector(".cli-staff-svg");
+  if (cliStaff) {
+    const beats = [...cliStaff.querySelectorAll(".cli-beat[data-beat]")];
+    const cards = [...document.querySelectorAll(".workflow-step[data-step]")];
+    let pinnedBeat = null;
+
+    function applyCliBeat(beat) {
+      if (beat) {
+        cliStaff.dataset.activeBeat = beat;
+      } else {
+        delete cliStaff.dataset.activeBeat;
+      }
+      for (const card of cards) {
+        card.classList.toggle("is-active", card.dataset.step === beat);
+      }
+    }
+
+    for (const beatEl of beats) {
+      const id = beatEl.dataset.beat;
+      beatEl.addEventListener("mouseenter", () => {
+        if (!pinnedBeat) applyCliBeat(id);
+      });
+      beatEl.addEventListener("mouseleave", () => {
+        if (!pinnedBeat) applyCliBeat(null);
+      });
+      beatEl.addEventListener("click", () => {
+        pinnedBeat = pinnedBeat === id ? null : id;
+        applyCliBeat(pinnedBeat);
+        if (pinnedBeat) {
+          const targetCard = cards.find((c) => c.dataset.step === id);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+      });
+    }
+
+    for (const card of cards) {
+      const id = card.dataset.step;
+      card.addEventListener("mouseenter", () => {
+        if (!pinnedBeat) applyCliBeat(id);
+      });
+      card.addEventListener("mouseleave", () => {
+        if (!pinnedBeat) applyCliBeat(null);
+      });
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("button")) return;
+        pinnedBeat = pinnedBeat === id ? null : id;
+        applyCliBeat(pinnedBeat);
+      });
+    }
+  }
+
+  // 3. Copy-to-clipboard buttons (hero command pill & workflow snippets)
   for (const btn of document.querySelectorAll("[data-copy-target], .copy-button, .copy-snippet")) {
     btn.addEventListener("click", async () => {
       const container = btn.closest(".install-command, .workflow-step");
@@ -141,7 +194,7 @@
     });
   }
 
-  // 3. Left-gutter floating score TOC on wide screens
+  // 4. Left-gutter floating score TOC on wide screens
   const toc = document.querySelector(".page-toc");
   const hero = document.querySelector(".hero");
   if (toc && hero) {
