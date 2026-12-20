@@ -40,19 +40,36 @@ def render(name, label):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(label)} · Ravomi</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=5">
-<script src="../theme.js?v=2" defer></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script src="../theme.js?v=3" defer></script>
 </head>
 <body>
-<header>
-  <a href="../" class="brand"><img src="../icon.png" width="30" height="30" alt="">Ravomi</a>
-  <nav aria-label="Main navigation"><a href="index.html" aria-current="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#book"></use></svg>Docs</a><a href="https://github.com/Ravomi/Mio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#chip"></use></svg>Mio</a><a href="https://github.com/Ravomi/RavomIO"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#code"></use></svg>RavomIO</a><button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Switch theme</span></button></nav>
+<header class="docs-page-header">
+  <a href="../" class="brand"><img src="../icon.png" width="26" height="26" alt="">Ravomi</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html" aria-current="true">Docs</a>
+    <a href="../#budgets">Budgets</a>
+    <a href="../#start">Quick start</a>
+    <a href="https://github.com/Ravomi/Mio">Mio</a>
+    <a href="https://github.com/Ravomi/RavomIO">RavomIO</a>
+    <button id="theme" type="button" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../icons.svg?v=1#moon"></use></svg><span>Ink dark</span></button>
+  </nav>
 </header>
 <main class="docs-layout">
   <aside><nav class="docs-nav" aria-label="Documentation">{''.join(nav)}</nav></aside>
   <article class="docs-content">{body}</article>
 </main>
-<footer><a href="https://github.com/Ravomi">Ravomi on GitHub</a></footer>
+<footer>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="../">Ravomi</a>
+    <a href="index.html">Docs</a>
+    <a href="start.html">Mio Engine</a>
+    <a href="new-project.html">RavomIO CLI</a>
+    <a href="cli.html">CLI Reference</a>
+    <a href="https://github.com/Ravomi">GitHub</a>
+  </nav>
+  <p class="footer-note">Mio &amp; RavomIO · Apache-2.0</p>
+</footer>
 </body>
 </html>
 """
