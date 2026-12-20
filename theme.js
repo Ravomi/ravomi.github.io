@@ -4,23 +4,44 @@ if (button) {
   const icon = button.querySelector("use");
   const iconSource = icon.getAttribute("href").split("#")[0];
   const root = document.documentElement;
-  let stored = null;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let override = null;
   try {
-    stored = localStorage.getItem("ravomio-theme");
+    const saved = localStorage.getItem("ravomio-theme");
+    if (saved === "dark" || saved === "light") {
+      override = saved;
+    }
   } catch {}
-  let theme = stored === "dark" ? "dark" : "light";
+
+  function isDark() {
+    return override ? override === "dark" : system.matches;
+  }
 
   function render() {
-    const dark = theme === "dark";
+    const dark = isDark();
     root.dataset.theme = dark ? "dark" : "light";
     label.textContent = dark ? "Paper" : "Ink dark";
     icon.setAttribute("href", `${iconSource}#${dark ? "sun" : "moon"}`);
   }
 
   button.addEventListener("click", () => {
-    theme = root.dataset.theme === "dark" ? "light" : "dark";
+    const next = isDark() ? "light" : "dark";
+    const systemTheme = system.matches ? "dark" : "light";
+    override = next === systemTheme ? null : next;
     try {
-      localStorage.setItem("ravomio-theme", theme);
+      if (override) {
+        localStorage.setItem("ravomio-theme", override);
+      } else {
+        localStorage.removeItem("ravomio-theme");
+      }
+    } catch {}
+    render();
+  });
+
+  system.addEventListener("change", () => {
+    override = null;
+    try {
+      localStorage.removeItem("ravomio-theme");
     } catch {}
     render();
   });
